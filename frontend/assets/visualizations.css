@@ -1,0 +1,338 @@
+.viz-metrics {
+    margin-block: 0 1.25rem;
+}
+
+.viz-metrics .metric-card {
+    min-width: 0;
+}
+
+.viz-metrics .metric-value {
+    overflow-wrap: anywhere;
+}
+
+.viz-section {
+    min-width: 0;
+    margin-top: 1.5rem;
+    scroll-margin-top: 1rem;
+}
+
+.viz-title {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 650;
+    margin: 0 0 .75rem;
+}
+
+.viz-step-note {
+    color: var(--muted);
+    font-size: .86rem;
+    margin: 0 0 .75rem;
+    min-height: 1.35em;
+}
+
+.viz-chart-scroll,
+.viz-table-scroll {
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+}
+
+.viz-chart-scroll {
+    padding: .8rem .9rem .6rem;
+    background: var(--bg);
+    scrollbar-gutter: stable;
+}
+
+.gantt-panel {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+.gantt-track {
+    display: flex;
+    height: 2.85rem;
+    border-radius: .45rem;
+    overflow: hidden;
+    background: var(--surface-raised);
+}
+
+.gantt-segment {
+    display: flex;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    background: hsl(var(--lane-hue, 255) 49% 29%);
+    box-shadow: inset -1px 0 0 rgb(255 255 255 / 21%);
+    color: #f9f7ff;
+}
+
+.gantt-segment.is-idle {
+    color: var(--text);
+    background: repeating-linear-gradient(135deg, var(--surface-raised) 0 6px, var(--line) 6px 9px);
+}
+
+.gantt-segment.is-current {
+    outline: 2px solid #f1ebff;
+    outline-offset: -2px;
+    z-index: 1;
+}
+
+.gantt-segment-label {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-inline: .35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .82rem;
+    font-weight: 690;
+}
+
+.gantt-axis {
+    position: relative;
+    height: 1.95rem;
+    margin-top: .15rem;
+}
+
+.gantt-tick {
+    position: absolute;
+    top: .45rem;
+    color: var(--muted);
+    font-size: .72rem;
+    line-height: 1.25;
+}
+
+.gantt-tick::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: .3rem;
+    background: var(--line);
+    top: -.45rem;
+    left: 0;
+}
+
+.gantt-tick--last {
+    transform: translateX(-100%);
+}
+
+.gantt-tick--last::before {
+    left: auto;
+    right: 0;
+}
+
+.viz-table {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+.viz-table th {
+    white-space: nowrap;
+}
+
+.viz-table td {
+    overflow-wrap: anywhere;
+}
+
+.viz-table tr.is-current > * {
+    background: color-mix(in srgb, var(--accent-fill) 17%, var(--surface-raised));
+}
+
+.viz-table tr.is-current > :first-child {
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.viz-pager {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: .6rem;
+}
+
+.viz-pager[hidden] {
+    display: none;
+}
+
+.viz-page-range {
+    color: var(--muted);
+    font-size: .78rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.viz-pager-button {
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: .78rem;
+    padding: .3rem .6rem;
+}
+
+.viz-pager-button:not(:disabled):hover {
+    border-color: var(--accent);
+}
+
+.viz-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    border-radius: 2rem;
+    border: 1px solid currentColor;
+    padding: .08rem .47rem;
+    font-size: .72rem;
+    font-weight: 680;
+    letter-spacing: .01em;
+    white-space: nowrap;
+}
+
+.viz-badge--idle {
+    color: var(--muted);
+}
+
+.viz-badge--good {
+    color: var(--success);
+}
+
+.viz-badge--bad {
+    color: var(--danger);
+}
+
+.viz-partitions,
+.viz-frames {
+    display: grid;
+    gap: .55rem;
+}
+
+.viz-partitions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+}
+
+.viz-partition,
+.viz-frame {
+    border-radius: .65rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color .16s ease, background-color .16s ease;
+}
+
+.viz-partition {
+    padding: .75rem;
+    min-width: 0;
+}
+
+.viz-partition.is-occupied {
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+    background: color-mix(in srgb, var(--accent-fill) 13%, var(--surface));
+}
+
+.viz-partition.is-current,
+.viz-frame.is-current {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.viz-partition-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .6rem;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.viz-partition-title span {
+    text-align: right;
+    font-size: .75rem;
+    color: var(--muted);
+}
+
+.viz-occupant {
+    margin-top: .64rem;
+    font-size: .83rem;
+    color: var(--text);
+    font-weight: 620;
+    overflow-wrap: anywhere;
+}
+
+.viz-fragment {
+    color: var(--muted);
+    margin-top: .2rem;
+    font-size: .75rem;
+    overflow-wrap: anywhere;
+}
+
+.viz-paging-event {
+    display: flex;
+    gap: .45rem .7rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: .65rem;
+    color: var(--muted);
+    font-size: .82rem;
+}
+
+.viz-current-page {
+    color: var(--text);
+}
+
+.viz-frames {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.75rem), 1fr));
+}
+
+.viz-frame {
+    display: flex;
+    min-width: 0;
+    min-height: 3.15rem;
+    flex-direction: column;
+    gap: .23rem;
+    padding: .55rem;
+}
+
+.viz-frame.is-empty {
+    border-style: dashed;
+    background: var(--bg);
+}
+
+.viz-frame-label {
+    color: var(--muted);
+    font-size: .71rem;
+}
+
+.viz-frame-value {
+    color: var(--text);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.viz-frame.is-empty .viz-frame-value {
+    color: var(--muted);
+    font-size: .79rem;
+    font-weight: 500;
+}
+
+.viz-frames--final .viz-frame {
+    background: var(--surface-raised);
+}
+
+@media (max-width: 540px) {
+    .viz-pager {
+        justify-content: flex-start;
+    }
+    .viz-frame {
+        min-height: 2.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .viz-partition,
+    .viz-frame {
+        transition: none;
+    }
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="OSFlow SimLab is an interactive operating systems simulation laboratory. Explore CPU scheduling, fixed-partition memory allocation, and page replacement with editable workloads.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OSFlow SimLab">
+    <meta property="og:description" content="Compare operating systems algorithms and replay their execution traces in an interactive simulation laboratory.">
+    <title>OSFlow SimLab | Interactive Operating Systems Simulation Laboratory</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/visualizations.css">
+    <link rel="stylesheet" href="/assets/comparison.css">
+    <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <div class="shell">
+        <aside class="sidebar">
+            <a class="brand" href="#overview" aria-label="OSFlow SimLab overview">
+                <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span><strong>OSFlow SimLab</strong><small>Operating Systems Lab</small></span>
+            </a>
+            <nav class="primary-nav" aria-label="Dashboard sections">
+                <a href="#overview" data-tab="overview" aria-current="page"><span class="nav-icon icon-overview" aria-hidden="true"></span>Overview</a>
+                <a href="#scheduling" data-tab="scheduling"><span class="nav-icon icon-cpu" aria-hidden="true"></span>CPU Scheduling</a>
+                <a href="#memory" data-tab="memory"><span class="nav-icon icon-memory" aria-hidden="true"></span>Memory Allocation</a>
+                <a href="#paging" data-tab="paging"><span class="nav-icon icon-paging" aria-hidden="true"></span>Page Replacement</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection" data-connection="checking">
+                    <span class="connection-dot" aria-hidden="true"></span>
+                    <span data-health role="status">Checking backend…</span>
+                    <button class="connection-refresh" type="button" data-action="health">Check</button>
+                </div>
+                <p>CSE-3631</p>
+            </div>
+        </aside>
+
+        <main id="workspace" tabindex="-1">
+            <noscript><p class="notice" role="alert">Enable JavaScript to send requests to the local simulator and replay its traces.</p></noscript>
+            <section class="workspace-page overview" data-section="overview" aria-labelledby="overview-heading">
+                <header class="overview-hero">
+                    <div>
+                        <h1 id="overview-heading" tabindex="-1">OSFlow SimLab</h1>
+                        <p>Interactive Operating Systems Simulation Laboratory</p>
+                    </div>
+                    <dl class="overview-counts">
+                        <div><dt>Modules</dt><dd>3</dd></div>
+                        <div><dt>Algorithms</dt><dd>10</dd></div>
+                    </dl>
+                </header>
+
+                <section class="panel workload-bar" data-workload-panel aria-labelledby="workload-heading">
+                    <div class="workload-description">
+                        <h2 id="workload-heading">Workload presets</h2>
+                        <p>Sample inputs for all three modules.</p>
+                    </div>
+                    <div class="workload-controls">
+                        <label class="sr-only" for="workload-preset">Workload preset</label>
+                        <select id="workload-preset" data-preset-select><option value="" disabled selected>Choose a preset</option></select>
+                        <button class="secondary-button" type="button" data-action="restore-preset" disabled>Restore preset</button>
+                        <p class="workload-state" data-preset-state role="status">Custom workload</p>
+                    </div>
+                </section>
+
+                <section class="module-directory" aria-labelledby="modules-heading">
+                    <div class="section-heading"><h2 id="modules-heading">Simulation modules</h2><span>Selected module <strong data-selected-module>None yet</strong></span></div>
+                    <div class="module-grid">
+                        <a class="module-card cpu-card" href="#scheduling">
+                            <span class="module-icon icon-cpu" aria-hidden="true"></span>
+                            <h3>CPU Scheduling</h3>
+                            <p>Inspect process timing, execution order, and idle intervals.</p>
+                            <ul class="chip-list"><li>FCFS</li><li>SJF</li><li>Round Robin</li><li>Priority</li></ul>
+                        </a>
+                        <a class="module-card memory-card" href="#memory">
+                            <span class="module-icon icon-memory" aria-hidden="true"></span>
+                            <h3>Memory Allocation</h3>
+                            <p>Follow fixed-partition assignments and internal fragmentation.</p>
+                            <ul class="chip-list"><li>First Fit</li><li>Best Fit</li><li>Worst Fit</li></ul>
+                        </a>
+                        <a class="module-card paging-card" href="#paging">
+                            <span class="module-icon icon-paging" aria-hidden="true"></span>
+                            <h3>Page Replacement</h3>
+                            <p>Replay each reference to see frame contents, hits, and evictions.</p>
+                            <ul class="chip-list"><li>FIFO</li><li>LRU</li><li>Optimal</li></ul>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="overview-bottom">
+                    <section class="panel guide" aria-labelledby="guide-heading">
+                        <h2 id="guide-heading">Start a simulation</h2>
+                        <ol>
+                            <li>Load a workload preset or edit the examples in a module.</li>
+                            <li>Select <strong>Run simulation</strong> for one algorithm or <strong>Compare all</strong> to see their metrics side by side.</li>
+                            <li>Use <strong>Run</strong> or <strong>Step</strong> to replay the returned trace.</li>
+                        </ol>
+                    </section>
+                    <section class="panel recent" aria-labelledby="recent-heading">
+                        <h2 id="recent-heading">Latest successful simulation</h2>
+                        <div data-recent><p class="muted">Run a simulation to see its summary here.</p></div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="workspace-page simulator" data-section="scheduling" aria-labelledby="scheduling-heading" hidden>
+                <header class="page-heading"><span class="module-icon icon-cpu" aria-hidden="true"></span><div><h1 id="scheduling-heading" tabindex="-1">CPU Scheduling</h1><p>Inspect execution order and per-process timing for the workload you enter.</p></div></header>
+                <div class="workbench">
+                    <form class="panel editor" data-form novalidate>
+                        <div class="editor-heading"><h2>Process input</h2><p>Times are whole simulation units.</p></div>
+                        <div class="field"><label for="scheduling-algorithm">Algorithm</label><select id="scheduling-algorithm" name="algorithm"><option value="fcfs">FCFS</option><option value="sjf">SJF (non-preemptive)</option><option value="rr">Round Robin</option><option value="priority">Priority (non-preemptive)</option></select></div>
+                        <div class="field"><label for="quantum">Round Robin quantum</label><input id="quantum" name="quantum" inputmode="numeric" value="2"></div>
+                        <div class="table-scroll editor-table"><table class="data-table"><caption class="sr-only">Editable process list</caption><thead><tr><th scope="col">PID</th><th scope="col">Arrival</th><th scope="col">Burst</th><th scope="col">Priority</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody data-editor="processes"></tbody></table></div>
+                        <button class="secondary-button add-button" type="button" data-add="processes">Add process</button>
+                        <p class="field-note">Lower priority numbers take precedence in the Priority algorithm.</p>
+                        <div class="editor-actions"><button class="primary-button" type="submit" data-action="simulate">Run simulation</button><button class="secondary-button compare-button" type="button" data-action="compare">Compare all</button></div>
+                        <p class="request-status" role="status" aria-live="polite"></p>
+                        <p class="request-status" data-comparison-input-error data-state="error" role="alert"></p>
+                    </form>
+                    <div class="panel output-panel" data-output></div>
+                </div>
+            </section>
+
+            <section class="workspace-page simulator" data-section="memory" aria-labelledby="memory-heading" hidden>
+                <header class="page-heading"><span class="module-icon icon-memory" aria-hidden="true"></span><div><h1 id="memory-heading" tabindex="-1">Memory Allocation</h1><p>Follow requests through fixed partitions in their original order.</p></div></header>
+                <div class="workbench">
+                    <form class="panel editor" data-form novalidate>
+                        <div class="editor-heading"><h2>Allocation input</h2><p>Each successful request reserves a whole partition.</p></div>
+                        <div class="field"><label for="memory-algorithm">Algorithm</label><select id="memory-algorithm" name="algorithm"><option value="first_fit">First Fit</option><option value="best_fit">Best Fit</option><option value="worst_fit" selected>Worst Fit</option></select></div>
+                        <h3>Partitions</h3>
+                        <div class="table-scroll editor-table"><table class="data-table"><caption class="sr-only">Editable partition list</caption><thead><tr><th scope="col">Block ID</th><th scope="col">Capacity</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody data-editor="blocks"></tbody></table></div>
+                        <button class="secondary-button add-button" type="button" data-add="blocks">Add partition</button>
+                        <h3>Requests</h3>
+                        <div class="table-scroll editor-table"><table class="data-table"><caption class="sr-only">Editable memory requests</caption><thead><tr><th scope="col">PID</th><th scope="col">Requested size</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody data-editor="requests"></tbody></table></div>
+                        <button class="secondary-button add-button" type="button" data-add="requests">Add request</button>
+                        <div class="editor-actions"><button class="primary-button" type="submit" data-action="simulate">Run simulation</button><button class="secondary-button compare-button" type="button" data-action="compare">Compare all</button></div>
+                        <p class="request-status" role="status" aria-live="polite"></p>
+                        <p class="request-status" data-comparison-input-error data-state="error" role="alert"></p>
+                    </form>
+                    <div class="panel output-panel" data-output></div>
+                </div>
+            </section>
+
+            <section class="workspace-page simulator" data-section="paging" aria-labelledby="paging-heading" hidden>
+                <header class="page-heading"><span class="module-icon icon-paging" aria-hidden="true"></span><div><h1 id="paging-heading" tabindex="-1">Page Replacement</h1><p>Replay page references and inspect what occupies each frame.</p></div></header>
+                <div class="workbench">
+                    <form class="panel editor" data-form novalidate>
+                        <div class="editor-heading"><h2>Reference input</h2><p>Page IDs are nonnegative whole numbers.</p></div>
+                        <div class="field"><label for="paging-algorithm">Algorithm</label><select id="paging-algorithm" name="algorithm"><option value="fifo">FIFO</option><option value="lru">LRU</option><option value="optimal" selected>Optimal</option></select></div>
+                        <div class="field"><label for="frame-count">Frame count</label><input id="frame-count" name="frame_count" inputmode="numeric" value="2"></div>
+                        <div class="field"><label for="references">Page references</label><textarea id="references" name="references" rows="3" aria-describedby="reference-hint" spellcheck="false">1, 2, 1, 3, 1</textarea><p id="reference-hint" class="field-note">Separate page IDs with commas or spaces.</p></div>
+                        <div class="editor-actions"><button class="primary-button" type="submit" data-action="simulate">Run simulation</button><button class="secondary-button compare-button" type="button" data-action="compare">Compare all</button></div>
+                        <p class="request-status" role="status" aria-live="polite"></p>
+                        <p class="request-status" data-comparison-input-error data-state="error" role="alert"></p>
+                    </form>
+                    <div class="panel output-panel" data-output></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <template id="output-template">
+        <div class="output-heading"><h2>Simulation results</h2><span class="tag" data-result-state>Waiting for input</span></div>
+        <div class="playback" role="group" aria-label="Trace playback">
+            <div class="playback-actions">
+                <button class="secondary-button playback-run" type="button" data-action="play" disabled>Run</button>
+                <button class="secondary-button" type="button" data-action="pause" disabled>Pause</button>
+                <button class="secondary-button" type="button" data-action="step" disabled>Step</button>
+                <button class="secondary-button" type="button" data-action="reset" disabled>Reset</button>
+            </div>
+            <output data-position aria-live="off">No trace</output>
+        </div>
+        <div class="result-body" data-result></div>
+    </template>
+    <template id="empty-template">
+        <div class="result-empty"><span class="empty-diagram" aria-hidden="true"><i></i><i></i><i></i></span><h3>No trace loaded</h3><p data-empty-message>Run a simulation to view results and playback.</p></div>
+    </template>
+    <template id="comparison-template">
+        <section class="panel comparison-panel" data-comparison hidden>
+            <div class="comparison-panel-heading">
+                <h2 tabindex="-1">Algorithm comparison</h2>
+                <p data-comparison-source></p>
+            </div>
+            <p class="comparison-status" data-comparison-status role="status"></p>
+            <div data-comparison-result></div>
+        </section>
+    </template>
+</body>
+</html>
