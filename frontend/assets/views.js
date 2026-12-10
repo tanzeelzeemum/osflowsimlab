@@ -1,6 +1,7 @@
 const integers = new Intl.NumberFormat("en-US");
 const decimals = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
 const percentages = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 4 });
+const scientific = new Intl.NumberFormat("en-US", { notation: "scientific", maximumSignificantDigits: 4 });
 
 function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -15,8 +16,13 @@ function numeric(value) {
         ? integers.format(value) : decimals.format(value);
 }
 
+function decimal(value) {
+    return value > 0 && value < 0.00005 ? scientific.format(value) : decimals.format(value);
+}
+
 function percent(value) {
-    return Number.isFinite(value) ? percentages.format(value) : "—";
+    if (!Number.isFinite(value)) return "—";
+    return value > 0 && value < 0.0000005 ? scientific.format(value * 100) + "%" : percentages.format(value);
 }
 
 function section(container, title) {
@@ -153,8 +159,8 @@ function renderScheduling(container, response) {
         ["average_waiting_time", "Average wait"],
         ["average_turnaround_time", "Average turnaround"],
         ["average_response_time", "Average response"],
-        ["cpu_utilization", "CPU utilization", value => decimals.format(value) + "%"],
-        ["throughput", "Throughput", value => decimals.format(value) + " / time unit"],
+        ["cpu_utilization", "CPU utilization", value => decimal(value) + "%"],
+        ["throughput", "Throughput", value => decimal(value) + " / time unit"],
         ["cpu_busy_time", "Busy time"],
         ["cpu_idle_time", "Idle time"],
         ["total_elapsed_time", "Elapsed time"],
@@ -266,6 +272,14 @@ function renderScheduling(container, response) {
         if (activeSegment) {
             activeSegment.classList.add("is-current");
             activeSegment.setAttribute("aria-current", "step");
+            // Follow the interval inside the chart without moving the page.
+            const visibleLeft = scroller.getBoundingClientRect().left + scroller.clientLeft;
+            const bounds = activeSegment.getBoundingClientRect();
+            if (bounds.right <= visibleLeft || bounds.left >= visibleLeft + scroller.clientWidth) {
+                scroller.scrollLeft += bounds.left - visibleLeft;
+            }
+        } else if (position === 0) {
+            scroller.scrollLeft = 0;
         }
         detail.textContent = event
             ? (event.idle ? "Idle" : event.pid) + " · " + numeric(event.start_time) + "–" + numeric(event.end_time)

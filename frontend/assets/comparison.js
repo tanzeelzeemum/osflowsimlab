@@ -119,7 +119,7 @@ function renderFinalFrames(frames) {
         const slot = node('li', 'comparison-frame');
         slot.dataset.finalFrame = String(index + 1);
         slot.dataset.page = page === null ? '' : String(page);
-        slot.append(node('span', 'comparison-frame-slot', 'Frame ' + (index + 1)),
+        slot.append(node('span', 'comparison-frame-slot', 'Slot ' + index),
             node('strong', '', page === null ? 'Empty' : numeric(page)));
         list.append(slot);
     }

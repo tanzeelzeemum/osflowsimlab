@@ -148,6 +148,7 @@ textarea { resize: vertical; min-height: 5rem; }
 .remove-button { width: 32px; font-size: 1.13rem; line-height: 1; padding: .22rem; color: #e7dffe; }
 .request-status:empty { display: none; }
 .request-status { color: var(--muted); overflow-wrap: anywhere; font-size: .9rem; }
+.field-error { display: block; margin-top: .25rem; color: var(--danger); font-size: .875rem; white-space: normal; overflow-wrap: anywhere; }
 .request-status[data-state="error"] { color: var(--danger); }
 .request-status[data-state="success"] { color: var(--success); }
 .request-status[data-state="stale"] { color: var(--warning); }

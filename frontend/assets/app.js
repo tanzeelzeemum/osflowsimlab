@@ -185,7 +185,28 @@ function clearRecent() {
 }
 
 function clearFieldErrors(state) {
+    if (state.fieldError) {
+        const { field, description, note, summary } = state.fieldError;
+        if (description === null) field.removeAttribute('aria-describedby');
+        else field.setAttribute('aria-describedby', description);
+        note.remove();
+        summary.classList.remove('sr-only');
+        state.fieldError = null;
+    }
     state.form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+}
+
+function showFieldError(state, field, message, summary) {
+    clearFieldErrors(state);
+    const note = element('span', message, 'field-error');
+    note.id = `${state.kind}-field-error`;
+    const description = field.getAttribute('aria-describedby');
+    field.setAttribute('aria-describedby', description ? `${description} ${note.id}` : note.id);
+    field.setAttribute('aria-invalid', 'true');
+    field.after(note);
+    summary.classList.add('sr-only');
+    state.fieldError = { field, description, note, summary };
+    if (activeSection === state.kind) field.focus();
 }
 
 function markWorkloadEdited(state) {
@@ -338,9 +359,9 @@ async function submitSimulation(event, state) {
         state.submit.disabled = true;
         state.submit.textContent = 'Running…';
         state.form.setAttribute('aria-busy', 'true');
-        clearOutput(state, 'Waiting for the local backend.');
+        clearOutput(state, 'Waiting for the simulation service.');
         badge(state, '', 'Processing');
-        status(state, 'pending', 'Sending inputs to the local backend…');
+        status(state, 'pending', 'Sending inputs to the simulation service…');
 
         const response = await runSimulation(state.kind, input, pending.signal);
         if (state.revision !== revision) return;
@@ -372,10 +393,7 @@ async function submitSimulation(event, state) {
         badge(state, 'error', 'Simulation unavailable');
         status(state, 'error', detail?.field && !['body', 'content_type'].includes(detail.field) ?
             `${detail.field} — ${message}` : message);
-        if (field) {
-            field.setAttribute('aria-invalid', 'true');
-            if (activeSection === state.kind) field.focus();
-        }
+        if (field) showFieldError(state, field, message, state.status);
         if (error instanceof ApiError && error.connection) checkHealth();
     } finally {
         if (revision === state.revision) {
@@ -439,8 +457,7 @@ async function submitComparison(state) {
         comparison.inputError.textContent = message;
         comparisonStatus(comparison, 'error', message);
         if (error instanceof FormError && error.field) {
-            error.field.setAttribute('aria-invalid', 'true');
-            error.field.focus();
+            showFieldError(state, error.field, message, comparison.inputError);
         }
         return;
     }
@@ -490,7 +507,7 @@ function installModule(kind, config) {
         result: output.querySelector('[data-result]'), badge: output.querySelector('[data-result-state]'),
         position: output.querySelector('[data-position]'), submit: form.querySelector('[data-action="simulate"]'),
         status: form.querySelector('.request-status'), pending: null, revision: 0, renderAt: null,
-        lastPosition: -1, hasResult: false, buttons: {},
+        lastPosition: -1, hasResult: false, buttons: {}, fieldError: null,
         comparison: { panel, heading, status: panel.querySelector('[data-comparison-status]'),
             source: panel.querySelector('[data-comparison-source]'), result: panel.querySelector('[data-comparison-result]'),
             inputError: form.querySelector('[data-comparison-input-error]'), pending: null }
@@ -570,6 +587,12 @@ presetSelect.addEventListener('change', () => {
 });
 restorePreset.addEventListener('click', () => loadPreset(activePreset));
 window.addEventListener('hashchange', () => navigate());
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+    event.preventDefault();
+    const workspace = document.querySelector('#workspace');
+    workspace.focus({ preventScroll: true });
+    workspace.scrollIntoView({ block: 'start', behavior: 'instant' });
+});
 healthButton.addEventListener('click', checkHealth);
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) modules.get(activeSection)?.playback.pause();

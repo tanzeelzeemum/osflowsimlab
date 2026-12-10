@@ -61,7 +61,7 @@ async function request(path, input, signal) {
     } catch (error) {
         if (signal?.aborted || error instanceof ApiError) throw error;
         if (timedOut) throw new ApiError('The backend request timed out. Try again.', [], true);
-        throw new ApiError('Contact with the local server failed. Check that OSFlow is running.', [], true);
+        throw new ApiError('Could not contact the simulation service. Check your connection and try again.', [], true);
     } finally {
         clearTimeout(timeout);
         signal?.removeEventListener('abort', cancel);
