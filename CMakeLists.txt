@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
 project(OSFlow LANGUAGES CXX)
 
+# Keep filesystem::path::u8string() compatible with the HTTP library's std::string API.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(osflow_fcfs STATIC src/fcfs.cpp)
