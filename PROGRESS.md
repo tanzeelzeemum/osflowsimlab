@@ -11,6 +11,69 @@ https://github.com/tanzeelzeemum/osflowsimlab.git
 
 ## 1. Latest verified checkpoint
 
+### 2026-12-16 — Step 6C release preparation and design freeze
+
+The owner approved the final dashboard and closed Steps 6P.1 through 6P.4,
+including the Step 6P.3 implementation and final screenshot review. The design
+is frozen. The owner reported an independent ChatGPT assessment of 9.2/10
+across nine screenshots. Codex rated it 8.7/10. Both are subjective opinions.
+
+The existing local Edge evidence covers 98 states at widths 1920, 1440, 1366,
+1024, 768, 390 and 360 px. All 273 chart values aligned within 1 px. Functional
+checks passed for ten algorithms and all four §17 cases matched. The actual
+application captures visually confirm the three previously pending series
+for [failed allocations and reserved-partition utilization](docs/evidence/premium-ui-final-2026-12-16/academic/memory-charts.png)
+and [fault ratio](docs/evidence/premium-ui-final-2026-12-16/academic/paging-charts.png).
+Both smoke scripts exited 1 during deferred TEST-001 cleanup after assertions.
+Physical devices, screen readers and projection remain unverified.
+
+[Figma reference](https://www.figma.com/design/1NLTgvUBzmIlWPQupOKupX?node-id=5-212)
+includes overview 2:17, CPU 2:85, memory 4:92, paging 4:285, tablet 2:212,
+mobile 2:339 and comparisons 4:439. Rate limits prevented direct parity review.
+
+Preflight on main found local HEAD and `git ls-remote origin refs/heads/main`
+at f0b7825dcab423013f57f4e71c3643ac9806b631. `git diff --check` passed.
+Preserved the eight frontend edits and DASHBOARD.md. Updated this log and
+[archived 18 SHA-256 matched artifacts plus the index](docs/evidence/premium-ui-final-2026-12-16/README.md)
+from `build/ui-premium-final/`. Separate backup location under Documents is
+`OSFlow-Project-Backup/premium-ui-final-2026-12-16/`. Cloud sync is unverified.
+Render reported automatic deployment on main. This entry precedes the push
+and production checks. After release verification, proceed to Step 7A,
+academic experiments and reproducible evidence collection.
+
+### 2026-12-16 — Step 6P.3 local premium frontend
+
+All four acceptance cases matched. Both Edge suites completed functional
+assertions and exited 1 during TEST-001 cleanup. See Section 12 for visual
+measurements and limits. Changes remain local and unstaged.
+
+### 2026-12-16 — Step 6B.3 visual acceptance
+
+UI-001 through UI-020 addressed locally. Four academic checks matched.
+Both Edge smoke suites reached functional success and exited 1 during
+deferred TEST-001 cleanup. See Section 12 for evidence and limitations.
+No commit, push or deployment.
+
+### 2026-12-16 — Step 6B.2 local design refinement
+
+UI-006 through UI-015 complete locally, including verification only for
+UI-010. All four academic examples matched. The final dashboard suite
+exited 0 and the comparison suite exited 1 after functional success
+(TEST-001). See Section 12. Uncommitted, production unchanged.
+
+### 2026-12-16 — Step 6B.1 local frontend refinement
+
+UI-001 through UI-005 implemented locally on main at f0b7825. Section 12
+records the measurements and TEST-001 exit-code limitation. Uncommitted,
+with production unchanged.
+
+### 2026-12-16 — Step 6 production verification
+
+[Production dashboard](https://osflowsimlab.onrender.com/) live at
+`f0b7825dcab423013f57f4e71c3643ac9806b631`. All four original API acceptance
+checks matched the Windows baseline. See Section 12 for scope and results.
+The pending Linux deployment check in the earlier checkpoint is now complete.
+
 ### 2026-12-16 — Step 5F-B Windows recovery checkpoint
 
 Branch `main`, baseline `5db6ca45b6c7ee83ff29eb17c1ac2dcfd5a494e4`.
@@ -648,6 +711,367 @@ Recommended sequence:
 Do not begin a major feature rewrite during this recovery task.
 
 ## 12. Development log
+
+### 2026-12-16 — Step 6P.3 Premium Dark Dashboard
+
+Local work on main at `f0b7825dcab423013f57f4e71c3643ac9806b631`.
+Preserved the Step 6 through 6B.3 working tree. This step changed
+DASHBOARD.md, PROGRESS.md and frontend/assets/{app.js, views.js,
+style.css, visualizations.css, comparison.css}. Prior unstaged edits in
+frontend/index.html, frontend/assets/api.js and frontend/assets/comparison.js
+are unchanged. Ten tracked modifications in total, none staged. No C++,
+API contract, algorithm, timer, test, dependency or deployment edits.
+
+Design basis: [Figma specification](https://www.figma.com/design/1NLTgvUBzmIlWPQupOKupX?node-id=5-212).
+Reference nodes 2:17 overview, 2:85 CPU, 4:92 memory, 4:285 paging, 2:212
+tablet, 2:339 mobile and 4:439 comparisons. Figma Starter rate limits
+blocked design context and screenshot access. Used the approved written
+specification and local Step 6B.3 captures. No claim of Figma visual parity.
+
+- Kept the original hero, four-square mark, favicon, Segoe UI and numerical
+  fonts, dark palette, workload and recent results. Kept every measurement,
+  trace, allocation and comparison instead of simplifying to concept layouts.
+- Widened analytical panels, adjusted editor proportions and aligned controls.
+  At 691–1150 px the same navigation links occupy two header rows with
+  branding and connection status. Phones retain stacked panels, two-column
+  metrics and 40–44 px main controls. Preserved local table scrolling.
+- Aligned metric rows with CSS subgrid. Main values 22 px desktop and 20 px
+  on phones, secondary 18 px, labels 14 px and units 13 px. FCFS throughput
+  now shows 0.28571 separately from Processes / time unit. Shared formatter,
+  raw values and tie detection unchanged.
+- Improved Gantt tick spacing for long times, active interval outline, table
+  header contrast, partition states, hit/fault badges and frame numbers.
+  Aligned chart gutters and labels. Rejected a two-plus-one chart layout
+  at 768 px in favor of three aligned cards. Long names can still wrap.
+- Derived live status from existing playback updates. Verified Ready to play,
+  Playing, Paused, Playback reset and Playback complete on all three modules.
+  Identical messages are not re-announced on each tick. Reset still rewinds.
+
+Matched full-page heights in CSS pixels, Step 6B.3 → 6P.3.
+Comparisons include the completed default simulation and results.
+
+| Viewport | Overview | CPU comparison | Memory comparison | Paging comparison |
+|---|---:|---:|---:|---:|
+| 1920×1080 | 1080 → 1080 | 2117 → 2125 | 2245 → 2273 | 2125 → 2143 |
+| 1440×900 | 900 → 900 | 2216 → 2205 | 2319 → 2310 | 2150 → 2168 |
+| 1366×768 | 839 → 818 | 2335 → 2224 | 2565 → 2352 | 2232 → 2168 |
+| 1024×768 | 873 → 864 | 2640 → 2332 | 2782 → 2510 | 2254 → 2241 |
+| 768×1024 | 1281 → 1195 | 3605 → 3072 | 4104 → 3231 | 3188 → 2746 |
+| 390×844 | 1632 → 1617 | 3985 → 3935 | 4640 → 4599 | 3462 → 3423 |
+| 360×800 | 1677 → 1642 | 4079 → 4008 | 4703 → 4642 | 3531 → 3472 |
+
+Verification on loopback:
+
+- `cmake --build build/recovery-final --parallel 4` copied assets only.
+  All ten HTTP hashes matched the current frontend. Presets via
+  `node tests/presets_tests.cjs` and static hosting via
+  `& .\tests\frontend_http.ps1 -ServerPath .\build\recovery-final\osflow_server.exe`
+  exited 0. All four presets, 11 allowed and eight blocked routes passed.
+- `node tests/dashboard_smoke.cjs http://127.0.0.1:56371` completed all ten
+  algorithm runs, navigation, validation, playback and console assertions.
+  `node tests/comparison_smoke.cjs http://127.0.0.1:56371` completed
+  12 batches, 40 responses, ties, partial failures, stale responses and
+  offline recovery. Both exited 1 after functional success during EPERM
+  profile cleanup. Capture also exited 1 after writing evidence. TEST-001
+  remains deferred. No cleanup investigation.
+- Section 17 matched 4/4. FCFS waits 0/3 and mean 1.5. RR q=2 waits
+  P1=2, P2=1. First/Worst Fit used B1 then failed 90, Best Fit used B2
+  then B1. FIFO had 4 faults/1 hit and evicted 1. LRU and Optimal each
+  had 3 faults/2 hits and evicted 2 at step four.
+- Rechecked UI-001–020 and original service messages, linked validation,
+  workspace skip link, zero-based frame slots, tiny values (3E-6%, 2E-8)
+  and timeline following (0 → 686 → 0 px without page motion). Exact
+  capacity 9,007,199,254,740,993 retained in Edge. Ready, loading, error,
+  comparison and completion states checked with real local requests.
+- Edge review covered 98 states plus loading captures. Zero page-wide
+  overflow, no overlaps among sampled controls or grids and all 273 chart
+  values right-aligned within 1 px. Of 91 region observations, 24 required
+  hints vs 41 before. All matched actual overflow. Input/select/textarea
+  boundaries measured 4.61:1 against fill and 4.28:1 against panel.
+  Desktop reflow emulation at 125% and 200% and 2× mobile pinch checked.
+
+Subjective scores out of 10, 6B.3 → 6P.3. Typography 8.7 → 8.8,
+alignment 8.8 → 8.9, spacing 8.5 → 8.6, color 8.9 unchanged, hierarchy
+8.8 → 8.9, components 8.8 unchanged, visualization 8.6 → 8.8,
+responsive design 8.4 → 8.7, accessibility 8.4 → 8.5, usability
+8.7 → 8.8, professional appearance 8.8 unchanged, overall 8.6 → 8.7.
+The main gains are tablet space, numerical alignment and accurate status.
+Some desktop comparisons grew by 8–28 px with the increased spacing.
+Wide tables still scroll locally. Physical devices, screen readers and
+projector readability were not independently tested.
+
+Ignored local evidence in `build/ui-premium-final/`: index.html, before/,
+review-for-chatgpt/ (nine SHA-256 matched PNGs), academic/ (three tables
+and three chart panels at 2×), measurements.csv, states/measurements.jsonl,
+regression.txt and REVIEW.md. The pre-edit backup/ mirrors 15 files
+verified against backup-sha256.txt. Restore only selected paths after
+reviewing newer edits. This is a local copy with no verified cloud backup.
+
+Next: owner review of the gallery and separate authorization before any
+GitHub backup or deployment. No commit, push or publication.
+
+### 2026-12-16 — Step 6B.3 final local UI acceptance
+
+On main at `f0b7825dcab423013f57f4e71c3643ac9806b631`. Preserved Steps
+6, 6B.1 and 6B.2. This step changed frontend/index.html,
+frontend/assets/style.css, frontend/assets/app.js, DASHBOARD.md and
+PROGRESS.md. The cumulative unstaged set also includes frontend/assets/
+api.js, comparison.js, comparison.css, views.js and visualizations.css.
+No changes to tests, backend, contracts, algorithms or deployment.
+
+All 20 audit items addressed locally:
+
+- UI-001–005 implemented in 6B.1 (control contrast, type, scroll guidance,
+  allocation explanations and shared formatting).
+- UI-006–009 and UI-011–015 implemented in 6B.2 (tablet layout, memory
+  groups, mobile spacing, touch controls, messages, Play, comparison
+  wording, favicon and hierarchy). UI-010 verified with existing guidance.
+- UI-016 shortened the desktop hero title from 64 to 48 px and clarified
+  workload comparisons. Preserved CSE-3631 and the navy/lavender palette.
+- UI-017 replaced the decorative empty diagram with module-specific
+  guidance. Empty CPU result area 255 → 160 px at 1440. Comparisons stay
+  hidden before use. Edits clear previous findings and prompt a new comparison.
+- UI-018 aligned panel headings at 20 px, retained 20/18 px primary/secondary
+  metrics and 14 px table and chart text. Used 8/12/16/24 px gaps and
+  the existing panel radius. Kept the focus ring inside editor cell padding.
+- UI-019 clarified numeric ranges, ID uniqueness and combined paging limits.
+  Row messages span the editor width and retain field focus and descriptions.
+- UI-020 aligned card content with a shared grid, added chevrons and matched
+  hover and keyboard styling. At 768 px a single column removes the unused
+  fourth grid position. Original semantic links remain in use.
+
+Subjective design review out of 10, using the Step 6A categories. Scores
+reflect readability, consistency and interaction in the sampled states.
+They are reviewer judgments, not automated correctness percentages.
+
+| Category | 6A | Final | Evidence |
+|---|---:|---:|---|
+| Typography | 8.0 | 8.7 | 13 px annotations, 14 px chart labels and clearer hierarchy |
+| Alignment | 8.2 | 8.8 | Equal desktop card rows and aligned tablet links |
+| Spacing | 7.8 | 8.5 | Shorter empty panels and mobile overview |
+| Color consistency | 8.8 | 8.9 | Shared control border and primary metric styling |
+| Visual hierarchy | 7.9 | 8.8 | Three memory groups and distinct primary values |
+| Component consistency | 8.4 | 8.8 | Shared headings, radius and result states |
+| Data visualization | 8.3 | 8.6 | Visible failure reasons and consistent precision |
+| Responsive design | 7.4 | 8.4 | Seven widths, localized scrolling and larger targets |
+| Accessibility | 7.6 | 8.4 | Focus feedback, linked guidance and improved contrast |
+| Usability | 8.1 | 8.7 | Separate Play and Run simulation, clearer next actions |
+| Professional appearance | 8.2 | 8.8 | Consistent cards, four-square favicon and concise hero |
+| Overall UI/UX | 8.0 | 8.6 | Better reading and navigation, still dense on phones |
+
+Verification on the refreshed local build:
+
+- `cmake --build build/recovery-final --parallel 4` copied dashboard assets.
+  HTTP SHA-256 matched all ten frontend files. `node tests/presets_tests.cjs`
+  passed all four presets, exit 0.
+- `node tests/dashboard_smoke.cjs http://127.0.0.1:55832` completed
+  assertions for all ten algorithms, navigation, playback, Reset, validation
+  and console checks. `node tests/comparison_smoke.cjs http://127.0.0.1:55832`
+  completed 12 batches and 40 responses, including tie checks, partial
+  results, stale requests and offline recovery. Both exited 1 after assertions
+  during profile cleanup. Capture also exited 1 after writing the evidence.
+  TEST-001 remains deferred. No test assertions were edited.
+- All four Section 17 checks matched. FCFS waits 0 and 3, mean 1.5.
+  RR waits P1=2 and P2=1. First/Worst Fit placed 55 in B1 then failed 90.
+  Best Fit used B2 then B1. FIFO had 4 faults/1 hit and evicted 1 at step 4.
+  LRU and Optimal had 3 faults/2 hits and evicted 2.
+- Checked service messages, linked validation errors, skip link to workspace,
+  zero-based frame labels, tiny displayed CPU values 3E-6% and 2E-8, and
+  timeline following 0 → 686 → 0 px with no page shift. Edge preserved
+  9,007,199,254,740,993 exactly. Card Enter navigation and hover verified.
+- Local `build/ui-final-6b3/states/measurements.jsonl` covers 98 states:
+  overview and card focus plus empty, run, comparison and invalid states
+  per module at 1920×1080, 1440×900, 1366×768, 1024×768, 768×1024,
+  390×844 and 360×800. No page-wide overflow. All 91 region checks matched
+  overflow guidance. Visible heading line-box overhang did not clip text.
+  The 1440 desktop cards measured 365×177 each. Overview heights vs 6B.2
+  fell from 1028 to 873 at 1024, 1439 to 1281 at 768, 1791 to 1632 at
+  390 and 1839 to 1677 at 360. Three additional loading views captured.
+  Emulated 125% and 200% overview reflow and 2× mobile pinch checked.
+- Gallery `build/ui-final-6b3/index.html`. Nine SHA-256 matched PNGs in
+  `build/ui-final-6b3/review-for-chatgpt/` with the default examples at
+  the last step, including all comparisons. Local ignored evidence only.
+
+  - 01-desktop-overview.png
+  - 02-cpu-scheduling.png
+  - 03-memory-allocation.png
+  - 04-page-replacement.png
+  - 05-cpu-comparison.png
+  - 06-memory-comparison.png
+  - 07-paging-comparison.png
+  - 08-tablet-simulation.png
+  - 09-mobile-simulation.png
+
+Limitations: wide tables need local scrolling. Long numeric inputs may
+scroll within their fields. No physical projector, touch device, screen
+reader or native desktop browser zoom certification. Scores cover sampled
+views. Uncommitted. Next proposed Step 6C after owner review: verify origin
+and main, inspect and stage only approved files, review the staged diff,
+then commit and push normally with explicit authorization for automatic
+Render deployment. Verify remote hash, live health, assets and acceptance.
+Keep build evidence out of Git unless separately approved.
+
+### 2026-12-16 — Step 6B.2 professional UI polish
+
+On main at `f0b7825dcab423013f57f4e71c3643ac9806b631`, preserved the
+uncommitted Step 6 and 6B.1 changes. Edited DASHBOARD.md, PROGRESS.md,
+frontend/index.html and frontend/assets/{api.js, app.js, comparison.js,
+views.js, style.css, comparison.css, visualizations.css}. No test, backend,
+API contract, dependency or deployment changes.
+
+- UI-006. Kept the 207 px sidebar at 768 and 1024. Reduced horizontal
+  padding and adjusted branding. Brand and subtitle heights went from
+  45/32 to 19/16 px. Memory navigation went from 65 to 45 px, matching
+  the other links. Online status went from 69 to 44 px.
+- UI-007 and UI-015. All 12 memory metrics remain in three groups of four
+  (allocation outcomes, memory efficiency and capacity information).
+  Primary results use 20 px lavender values, secondary values remain
+  18 px. Grids follow available panel width. Tables and chart labels
+  stayed at 14 px and comparison prose at 16 px.
+- UI-008 and UI-009. Reduced mobile gaps and padding. At 360 px the
+  remove button grew from 32×37 to 40×40, editor inputs and playback
+  from 37 to 40 px tall, simulation and comparison actions to 44 px.
+- UI-010 verification only. Timeline tracking moved 0 → 686 → 0 px
+  through playback and Reset without moving the page. ArrowRight moved
+  a focused comparison 40 px. Hints matched overflow in 91 observations
+  (41 shown). Sticky columns, skip-link focus and validation descriptions retained.
+- UI-011 and UI-012. Simplified connection and result messages with
+  counts of CPU intervals, allocation decisions or page references.
+  Run simulation generates results and Play replays them.
+- UI-013. Combined findings by algorithm group, retaining separate
+  metric values, raw comparisons, ties, singular units and partial results.
+- UI-014. Shortened the tab title. Served a four-square SVG inside HTML.
+  Edge reported the favicon URL and rendered the expected alternating
+  #44398b and #e0d9ff centers. Headless screenshots exclude browser chrome.
+
+Full-page heights in CSS pixels, Step 6B.1 → 6B.2:
+
+| Default example | 390×844 | 360×800 |
+|---|---:|---:|
+| Overview | 1794 → 1791 | 1842 → 1839 |
+| FCFS step 2 | 2327 → 2186 | 2366 → 2206 |
+| With CPU comparison | 4456 → 3981 | 4617 → 4075 |
+| Worst Fit step 2 | 2499 → 2440 | 2559 → 2479 |
+| With memory comparison | 4900 → 4636 | 5009 → 4699 |
+| Optimal step 4 | 2083 → 1954 | 2103 → 1974 |
+| With paging comparison | 3770 → 3414 | 3815 → 3483 |
+
+Verification:
+
+- `cmake --build build/recovery-final --parallel 4` refreshed assets.
+  All ten HTTP file hashes matched the current frontend on loopback.
+  `node tests/presets_tests.cjs` passed, exit 0.
+- `node tests/dashboard_smoke.cjs http://127.0.0.1:60021` passed on the
+  final run, exit 0. Ten algorithms, navigation, playback, validation and
+  console checks passed. An earlier run exited 1 after assertions.
+- `node tests/comparison_smoke.cjs http://127.0.0.1:60021` completed
+  assertions for 12 batches, 40 responses, four presets, ties, stale and
+  partial results, disconnection and recovery. Exit 1 during profile
+  cleanup (EPERM, TEST-001 deferred). No assertions changed.
+- Section 17 matched 4/4. FCFS waits 0/3, mean 1.5. RR q=2 waits P1=2
+  and P2=1. First/Worst Fit placed 55 in B1 and failed 90. Best Fit used
+  B2 then B1. FIFO faults/hits 4/1, victim 1. LRU and Optimal 3/2, victim 2.
+  CPU results and comparisons retained 3E-6% and 2E-8. Edge displayed
+  total capacity 9,007,199,254,740,993 exactly for 9007199254740991 + 2.
+- Ignored local gallery at `build/ui-refinement-6b2/index.html` with
+  before/ and after/ PNGs and measurements.jsonl in each. Verified all
+  49 pairs at widths 1920, 1440, 1366, 1024, 768, 390 and 360. No outer
+  overflow. The overview pairs show keyboard focus. Two additional tablet
+  views show the unobstructed brand. An intermediate capture hit a file
+  lock. The replacement finished all captures before cleanup exit 1.
+
+Wide tables still scroll locally. Physical touch, projection and screen
+reader checks remain open. Proposed 6B.3 subject to approval: overview
+balance, empty states, spacing consistency, validation copy and module cards.
+
+### 2026-12-16 — Step 6B.1 readability and accessibility
+
+Baseline `f0b7825dcab423013f57f4e71c3643ac9806b631`. Preserved the Step 6
+entry. Changed PROGRESS.md and frontend/assets/style.css, visualizations.css,
+comparison.css, views.js and comparison.js. No backend, tests or API edits.
+
+- UI-001. Input, select and textarea borders changed from #343956 to
+  #767fa6. Edge computed RGB contrast rose from 1.61 to 4.61 against
+  #121527 and 1.49 to 4.28 against #191c30. Invalid references retained
+  focus, aria-invalid, both description IDs, pink border and cyan outline.
+- UI-002. Computed sizes in CSS pixels for visualization headings 16 → 19,
+  metric values 16.96 → 18 (600 weight, 1.35 line height), bar and interval
+  labels 13.12 → 14, frame labels/ticks/units/axes 11.36–11.68 → 13 and
+  explanation text 14.4 → 16. Body 16 and tables 14 retained.
+- UI-003. ResizeObserver links hints to overflowing result regions. Of 78
+  region observations, 41 needed hints and 37 fit without them. ArrowRight
+  moved a focused comparison 40 px with sticky first column. Tab reached
+  the skip link. CPU playback scrolled 0 → 638 → 0 px on Reset without
+  moving the page.
+- UI-004. Wrapped failure descriptions and aligned numeric columns.
+  Worst Fit trace overflow fell from 64/104 px to zero at 1440/1366,
+  and from 358 to 252 px at 360. Both allocation outcomes remained visible
+  via local scrolling on narrow screens.
+- UI-005. Shared formatting keeps integer counts exact, averages and
+  percentages to four decimal places and throughput to five significant
+  digits. Scientific notation preserves tiny positives. FCFS utilization
+  85.7143% vs 85.714286% now reads 85.7143% in both views. Throughput
+  0.2857 vs 0.285714 now reads 0.28571. Raw values and tie logic retained.
+
+Verification on loopback with the session-only UCRT64 PATH:
+
+- `cmake --build build/recovery-final --parallel 4` copied assets only.
+  HTTP SHA-256 matched all ten frontend files on port 51026. Used the
+  matching pre-edit build/dashboard-cxx17 copy for baseline captures.
+- `node tests/presets_tests.cjs` exited 0. Inline Node module assertions
+  passed 11 formatting cases including zero, fractions, 9007199254740993n
+  and tiny ratios. Edge showed 3E-6% and 2E-8 in both CPU views.
+- `node tests/dashboard_smoke.cjs http://127.0.0.1:51026` and
+  `node tests/comparison_smoke.cjs http://127.0.0.1:51026` completed
+  functional assertions across ten algorithms and four presets, including
+  playback, validation, stale and partial responses. Both exited 1 during
+  profile cleanup (EPERM, TEST-001 deferred). Capture runs likewise exited
+  1 after saving evidence. No cleanup investigation.
+- Edge network responses for the default examples matched Section 17
+  (4/4). FCFS waits 0/3, average 1.5. RR q=2 waits P1=2, P2=1.
+  First/Worst Fit placed 55 in B1 and failed 90. Best Fit used B2 then B1.
+  FIFO had 4 faults/1 hit and evicted 1 at step four. LRU and Optimal
+  had 3 faults/2 hits and evicted 2.
+- Local ignored `build/ui-refinement-6b1/index.html` links 36 matched
+  before/after PNG pairs. Each directory includes measurements.jsonl.
+  Default FCFS step 2, Worst Fit step 2 and Optimal step 4, with and without
+  comparison, at 1440×900, 1366×768, 1024×768, 768×1024, 390×844 and
+  360×800. No outer overflow. Desktop captures exclude the 15 px scrollbar.
+  Physical projector and screen-reader testing remain unverified.
+
+Next proposed Step 6B.2 subject to approval: tablet navigation, mobile
+spacing and touch targets, memory metric grouping and action labels.
+
+### 2026-12-16 — Step 6 production smoke test
+
+Render reported deployment `dep-dch70fmk1f9s73bjdv60` live for commit
+`f0b7825dcab423013f57f4e71c3643ac9806b631` (automatic new_commit trigger).
+The owner's independent Render review confirmed Linux Docker compilation,
+server linking and startup. No rebuild, redeployment or configuration change.
+
+HTTPS GET requests to https://osflowsimlab.onrender.com/ and /api/health
+returned 200, as did all six JavaScript and three CSS assets with appropriate
+content types. Health JSON was `{"api_version":"1.0","application":"OSFlow","status":"ok"}`.
+
+Eight simulation POST requests using Section 17 inputs matched the hand
+calculations and local results across all four checks:
+
+- FCFS, P1 (arrival 1, burst 4), P2 (2,2): idle 0–1, P1 1–5, P2 5–7,
+  waits 0 and 3, mean 1.5.
+- Same processes, RR quantum 2: idle 0–1, P1 1–3, P2 3–5, P1 5–7,
+  waits 2 and 1 respectively.
+- Blocks [100,60], requests [55,90]: First and Worst Fit placed 55 in
+  100 and failed on 90. Best Fit placed 55 in 60 and 90 in 100.
+- Two frames, [1,2,1,3,1]: FIFO 4 faults/1 hit, LRU and Optimal 3/2.
+  Fourth-reference victims were 1, 2 and 2 respectively.
+
+In-app browser showed Backend online. Each module opened and rendered
+its default result: FCFS mean wait 1.5, Worst Fit fragmentation 45 and
+Optimal 3 faults with 40% hits. Paging Compare all completed all three
+policies and identified the LRU/Optimal tie at 3 faults and 2 hits.
+This was a point-in-time smoke test, without load or full browser regression.
+TEST-001 remains deferred. Only PROGRESS.md changed, uncommitted.
+Next after authorization: Step 7 academic experiments and evidence collection.
 
 ### 2026-12-16 — Step 5F-B backup preparation
 

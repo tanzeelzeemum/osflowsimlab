@@ -1,12 +1,72 @@
+.result-body {
+    container-type: inline-size;
+}
+
+.metric-heading {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-bottom: .5rem;
+}
+
+.viz-metrics + .metric-heading {
+    margin-top: 1rem;
+}
+
 .viz-metrics {
-    margin-block: 0 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container (width < 35rem) {
+    .viz-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (width < 16rem) {
+    .viz-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+.viz-metrics [data-metric="total_references"] {
+    display: flex;
+    grid-row: auto;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: .5rem;
+    padding-block: .35rem;
+}
+
+.viz-metrics [data-metric="total_references"] .metric-value {
+    margin: 0;
+}
+
+.viz-metrics .metric-primary {
+    background: #24213f;
+    border-color: #534c80;
+}
+
+.viz-metrics .metric-primary .metric-value {
+    color: #d7ceff;
+    font-size: 1.375rem;
 }
 
 .viz-metrics .metric-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
     min-width: 0;
 }
 
+.metric-label { line-height: 1.35; font-weight: 500; }
+.metric-unit { color: var(--muted); font-size: .8125rem; line-height: 1.35; text-wrap: balance; }
+
 .viz-metrics .metric-value {
+    font-variant-numeric: tabular-nums;
+    align-self: baseline;
     overflow-wrap: anywhere;
 }
 
@@ -18,14 +78,14 @@
 
 .viz-title {
     color: var(--text);
-    font-size: 1rem;
+    font-size: 1.1875rem;
     font-weight: 650;
     margin: 0 0 .75rem;
 }
 
 .viz-step-note {
     color: var(--muted);
-    font-size: .86rem;
+    font-size: .875rem;
     margin: 0 0 .75rem;
     min-height: 1.35em;
 }
@@ -51,7 +111,7 @@
 
 .gantt-track {
     display: flex;
-    height: 2.85rem;
+    height: 3rem;
     border-radius: .45rem;
     overflow: hidden;
     background: var(--surface-raised);
@@ -76,7 +136,7 @@
 }
 
 .gantt-segment.is-current {
-    outline: 2px solid #f1ebff;
+    outline: 2px solid var(--cyan);
     outline-offset: -2px;
     z-index: 1;
 }
@@ -88,7 +148,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: .82rem;
+    font-size: .875rem;
     font-weight: 690;
 }
 
@@ -101,9 +161,8 @@
 .gantt-tick {
     position: absolute;
     top: .45rem;
-    color: var(--muted);
-    font-size: .72rem;
-    line-height: 1.25;
+    color: var(--text);
+    font: 500 .8125rem/1.25 var(--mono);
 }
 
 .gantt-tick::before {
@@ -111,7 +170,7 @@
     position: absolute;
     width: 1px;
     height: .3rem;
-    background: var(--line);
+    background: var(--control-border);
     top: -.45rem;
     left: 0;
 }
@@ -130,17 +189,37 @@
     font-variant-numeric: tabular-nums;
 }
 
+.viz-table :is(th, td) {
+    padding-inline: .46rem;
+}
+
 .viz-table th {
+    background: var(--surface-raised);
+    color: var(--text);
     white-space: nowrap;
 }
 
-.viz-table td {
+.allocation-trace .viz-table :is(th, td) {
+    padding-inline: .4rem;
+    vertical-align: middle;
+}
+
+.allocation-trace tr > :is(:first-child, :nth-child(3), :nth-child(6)) {
+    text-align: right;
+}
+
+.allocation-trace .viz-table tr > :last-child {
+    min-width: 8rem;
+    white-space: normal;
     overflow-wrap: anywhere;
+    line-height: 1.4;
 }
 
 .viz-table tr.is-current > * {
     background: color-mix(in srgb, var(--accent-fill) 17%, var(--surface-raised));
 }
+
+.viz-table tbody tr:last-child td { border-bottom: 0; }
 
 .viz-table tr.is-current > :first-child {
     box-shadow: inset 2px 0 0 var(--accent);
@@ -185,7 +264,7 @@
     border-radius: 2rem;
     border: 1px solid currentColor;
     padding: .08rem .47rem;
-    font-size: .72rem;
+    font-size: .8125rem;
     font-weight: 680;
     letter-spacing: .01em;
     white-space: nowrap;
@@ -197,16 +276,18 @@
 
 .viz-badge--good {
     color: var(--success);
+    background: #162e31;
 }
 
 .viz-badge--bad {
+    background: #362132;
     color: var(--danger);
 }
 
 .viz-partitions,
 .viz-frames {
     display: grid;
-    gap: .55rem;
+    gap: .5rem;
 }
 
 .viz-partitions {
@@ -220,6 +301,13 @@
     background: var(--surface);
     transition: border-color .16s ease, background-color .16s ease;
 }
+
+.viz-partition:not(.is-occupied) {
+    background: var(--bg);
+    border-style: dashed;
+}
+
+.viz-partition.is-occupied .viz-occupant { color: var(--success); }
 
 .viz-partition {
     padding: .75rem;
@@ -248,13 +336,13 @@
 
 .viz-partition-title span {
     text-align: right;
-    font-size: .75rem;
+    font-size: .8125rem;
     color: var(--muted);
 }
 
 .viz-occupant {
     margin-top: .64rem;
-    font-size: .83rem;
+    font-size: .875rem;
     color: var(--text);
     font-weight: 620;
     overflow-wrap: anywhere;
@@ -263,7 +351,7 @@
 .viz-fragment {
     color: var(--muted);
     margin-top: .2rem;
-    font-size: .75rem;
+    font-size: .8125rem;
     overflow-wrap: anywhere;
 }
 
@@ -274,7 +362,7 @@
     align-items: baseline;
     margin-bottom: .65rem;
     color: var(--muted);
-    font-size: .82rem;
+    font-size: .875rem;
 }
 
 .viz-current-page {
@@ -291,7 +379,7 @@
     min-height: 3.15rem;
     flex-direction: column;
     gap: .23rem;
-    padding: .55rem;
+    padding: .625rem;
 }
 
 .viz-frame.is-empty {
@@ -301,10 +389,12 @@
 
 .viz-frame-label {
     color: var(--muted);
-    font-size: .71rem;
+    font-size: .8125rem;
 }
 
+.viz-frame.is-current { background: #302953; }
 .viz-frame-value {
+    font-family: var(--mono);
     color: var(--text);
     font-size: 1rem;
     font-variant-numeric: tabular-nums;
@@ -313,7 +403,7 @@
 
 .viz-frame.is-empty .viz-frame-value {
     color: var(--muted);
-    font-size: .79rem;
+    font-size: .8125rem;
     font-weight: 500;
 }
 
@@ -322,6 +412,13 @@
 }
 
 @media (max-width: 540px) {
+    .viz-metrics { gap: .375rem; }
+    .viz-metrics .metric-primary .metric-value { font-size: 1.25rem; }
+    .viz-metrics .metric-card { padding: .5rem; }
+    .viz-metrics + .metric-heading { margin-top: .75rem; }
+    .viz-section { margin-top: 1rem; }
+    .viz-title, .viz-step-note { margin-bottom: .5rem; }
+    .viz-pager-button { min-height: 40px; }
     .viz-pager {
         justify-content: flex-start;
     }

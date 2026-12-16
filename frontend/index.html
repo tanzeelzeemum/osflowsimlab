@@ -8,8 +8,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="OSFlow SimLab">
     <meta property="og:description" content="Compare operating systems algorithms and replay their execution traces in an interactive simulation laboratory.">
-    <title>OSFlow SimLab | Interactive Operating Systems Simulation Laboratory</title>
-    <link rel="icon" href="data:,">
+    <title>OSFlow SimLab | Operating Systems Lab</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2344398b'/%3E%3Cg stroke='%23e0d9ff' stroke-width='2' fill='none'%3E%3Crect x='6' y='6' width='8' height='8' rx='1'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1'/%3E%3Cpath fill='%23e0d9ff' d='M18 6h8v8h-8zM6 18h8v8H6z'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="stylesheet" href="/assets/style.css">
     <link rel="stylesheet" href="/assets/visualizations.css">
     <link rel="stylesheet" href="/assets/comparison.css">
@@ -32,7 +32,7 @@
             <div class="sidebar-footer">
                 <div class="connection" data-connection="checking">
                     <span class="connection-dot" aria-hidden="true"></span>
-                    <span data-health role="status">Checking backend…</span>
+                    <span data-health role="status">Connecting…</span>
                     <button class="connection-refresh" type="button" data-action="health">Check</button>
                 </div>
                 <p>CSE-3631</p>
@@ -45,7 +45,7 @@
                 <header class="overview-hero">
                     <div>
                         <h1 id="overview-heading" tabindex="-1">OSFlow SimLab</h1>
-                        <p>Interactive Operating Systems Simulation Laboratory</p>
+                        <p>Explore operating systems algorithms step by step. Compare their results on the same workload.</p>
                     </div>
                     <dl class="overview-counts">
                         <div><dt>Modules</dt><dd>3</dd></div>
@@ -72,19 +72,19 @@
                         <a class="module-card cpu-card" href="#scheduling">
                             <span class="module-icon icon-cpu" aria-hidden="true"></span>
                             <h3>CPU Scheduling</h3>
-                            <p>Inspect process timing, execution order, and idle intervals.</p>
+                            <p>See when processes run, how long they wait and when the CPU is idle.</p>
                             <ul class="chip-list"><li>FCFS</li><li>SJF</li><li>Round Robin</li><li>Priority</li></ul>
                         </a>
                         <a class="module-card memory-card" href="#memory">
                             <span class="module-icon icon-memory" aria-hidden="true"></span>
                             <h3>Memory Allocation</h3>
-                            <p>Follow fixed-partition assignments and internal fragmentation.</p>
+                            <p>Track which requests fit and how much space is unused in each partition.</p>
                             <ul class="chip-list"><li>First Fit</li><li>Best Fit</li><li>Worst Fit</li></ul>
                         </a>
                         <a class="module-card paging-card" href="#paging">
                             <span class="module-icon icon-paging" aria-hidden="true"></span>
                             <h3>Page Replacement</h3>
-                            <p>Replay each reference to see frame contents, hits, and evictions.</p>
+                            <p>Follow page hits, faults and evictions as the frames fill up.</p>
                             <ul class="chip-list"><li>FIFO</li><li>LRU</li><li>Optimal</li></ul>
                         </a>
                     </div>
@@ -96,7 +96,7 @@
                         <ol>
                             <li>Load a workload preset or edit the examples in a module.</li>
                             <li>Select <strong>Run simulation</strong> for one algorithm or <strong>Compare all</strong> to see their metrics side by side.</li>
-                            <li>Use <strong>Run</strong> or <strong>Step</strong> to replay the returned trace.</li>
+                            <li>Use <strong>Play</strong> or <strong>Step</strong> to review a simulation.</li>
                         </ol>
                     </section>
                     <section class="panel recent" aria-labelledby="recent-heading">
@@ -148,10 +148,10 @@
                 <header class="page-heading"><span class="module-icon icon-paging" aria-hidden="true"></span><div><h1 id="paging-heading" tabindex="-1">Page Replacement</h1><p>Replay page references and inspect what occupies each frame.</p></div></header>
                 <div class="workbench">
                     <form class="panel editor" data-form novalidate>
-                        <div class="editor-heading"><h2>Reference input</h2><p>Page IDs are nonnegative whole numbers.</p></div>
+                        <div class="editor-heading"><h2>Reference input</h2><p>Set the frame count and enter the pages in access order.</p></div>
                         <div class="field"><label for="paging-algorithm">Algorithm</label><select id="paging-algorithm" name="algorithm"><option value="fifo">FIFO</option><option value="lru">LRU</option><option value="optimal" selected>Optimal</option></select></div>
                         <div class="field"><label for="frame-count">Frame count</label><input id="frame-count" name="frame_count" inputmode="numeric" value="2"></div>
-                        <div class="field"><label for="references">Page references</label><textarea id="references" name="references" rows="3" aria-describedby="reference-hint" spellcheck="false">1, 2, 1, 3, 1</textarea><p id="reference-hint" class="field-note">Separate page IDs with commas or spaces.</p></div>
+                        <div class="field"><label for="references">Page references</label><textarea id="references" name="references" rows="3" aria-describedby="reference-hint" spellcheck="false">1, 2, 1, 3, 1</textarea><p id="reference-hint" class="field-note">Page IDs must be nonnegative whole numbers. Separate them with commas or spaces.</p></div>
                         <div class="editor-actions"><button class="primary-button" type="submit" data-action="simulate">Run simulation</button><button class="secondary-button compare-button" type="button" data-action="compare">Compare all</button></div>
                         <p class="request-status" role="status" aria-live="polite"></p>
                         <p class="request-status" data-comparison-input-error data-state="error" role="alert"></p>
@@ -166,7 +166,7 @@
         <div class="output-heading"><h2>Simulation results</h2><span class="tag" data-result-state>Waiting for input</span></div>
         <div class="playback" role="group" aria-label="Trace playback">
             <div class="playback-actions">
-                <button class="secondary-button playback-run" type="button" data-action="play" disabled>Run</button>
+                <button class="secondary-button playback-run" type="button" data-action="play" disabled>Play</button>
                 <button class="secondary-button" type="button" data-action="pause" disabled>Pause</button>
                 <button class="secondary-button" type="button" data-action="step" disabled>Step</button>
                 <button class="secondary-button" type="button" data-action="reset" disabled>Reset</button>
@@ -176,7 +176,7 @@
         <div class="result-body" data-result></div>
     </template>
     <template id="empty-template">
-        <div class="result-empty"><span class="empty-diagram" aria-hidden="true"><i></i><i></i><i></i></span><h3>No trace loaded</h3><p data-empty-message>Run a simulation to view results and playback.</p></div>
+        <div class="result-empty"><h3>Explore your workload</h3><p data-empty-message></p></div>
     </template>
     <template id="comparison-template">
         <section class="panel comparison-panel" data-comparison hidden>

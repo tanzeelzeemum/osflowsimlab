@@ -1,0 +1,257 @@
+OSFlow SimLab · 2026-12-16 · Step 6P.3 · local verification
+Source revision f0b7825 plus unstaged changes. Temp profile paths omitted.
+cmake --build build/recovery-final --parallel 4 (frontend copy) exit 0
+node tests/presets_tests.cjs exit 0 (Low, Moderate, High, Mixed)
+tests/frontend_http.ps1 -ServerPath build/recovery-final/osflow_server.exe exit 0 (11 allowed, 8 blocked)
+Inline Edge visual review, then dashboard_smoke.cjs and comparison_smoke.cjs
+http://127.0.0.1:56371
+{"api_version":"1.0","application":"OSFlow","status":"ok"}
+HTTP match /index.html
+HTTP match /assets/api.js
+HTTP match /assets/app.js
+HTTP match /assets/comparison.css
+HTTP match /assets/comparison.js
+HTTP match /assets/playback.js
+HTTP match /assets/presets.js
+HTTP match /assets/style.css
+HTTP match /assets/views.js
+HTTP match /assets/visualizations.css
+[ 'http://127.0.0.1:56371/', 'OSFlow SimLab | Operating Systems Lab' ]
+Tab [ 'skip-link', '2px solid rgb(134, 220, 234)' ]
+skip workspace
+overview home 1920 0 []
+overview home 1440 0 []
+overview home 1366 0 []
+overview home 1024 0 []
+overview home 768 0 []
+overview home 390 0 []
+overview home 360 0 []
+card focus 2px solid rgb(134, 220, 234)
+overview focus 1920 0 []
+overview focus 1440 0 []
+overview focus 1366 0 []
+overview focus 1024 0 []
+overview focus 768 0 []
+overview focus 390 0 []
+overview focus 360 0 []
+card navigation #scheduling
+scheduling empty 1920 0 []
+scheduling empty 1440 0 []
+scheduling empty 1366 0 []
+scheduling empty 1024 0 []
+scheduling empty 768 0 []
+scheduling empty 390 0 []
+scheduling empty 360 0 []
+loading scheduling [ 'Running the simulation…', 'Preparing your results…' ]
+pending null
+phase scheduling Ready to play · 3 CPU intervals
+phase scheduling Playing · 3 CPU intervals
+phase scheduling Paused · 3 CPU intervals
+phase scheduling Paused · 3 CPU intervals
+phase scheduling Playback reset · 3 CPU intervals
+phase scheduling Playback complete · 3 CPU intervals
+scheduling run 1920 0 [[0,false],[0,false],[0,false]]
+scheduling run 1440 0 [[0,false],[0,false],[0,false]]
+scheduling run 1366 0 [[0,false],[0,false],[0,false]]
+scheduling run 1024 0 [[0,false],[0,false],[0,false]]
+scheduling run 768 0 [[0,false],[0,false],[0,false]]
+scheduling run 390 0 [[51,true],[0,false],[206,true]]
+scheduling run 360 0 [[81,true],[0,false],[236,true]]
+scheduling compare 1920 0 [[0,false],[0,false],[0,false],[0,false]]
+scheduling compare 1440 0 [[0,false],[0,false],[0,false],[0,false]]
+scheduling compare 1366 0 [[0,false],[0,false],[0,false],[0,false]]
+scheduling compare 1024 0 [[0,false],[0,false],[0,false],[0,false]]
+scheduling compare 768 0 [[0,false],[0,false],[0,false],[125,true]]
+scheduling compare 390 0 [[51,true],[0,false],[206,true],[449,true]]
+scheduling compare 360 0 [[81,true],[0,false],[236,true],[479,true]]
+findings [
+  'Playback complete · 3 CPU intervals',
+  'All compared algorithms match on average waiting time (1.5 time units), average turnaround time (4.5 time units), CPU utilization (85.7143%) and throughput (0.28571 processes per time unit).',
+  'FCFS, SJF (non-preemptive), and Priority (non-preemptive) match on average response time (1.5 time units).',
+  'Round Robin had the lowest average response time (0.5 time units).'
+]
+memory empty 1920 0 []
+memory empty 1440 0 []
+memory empty 1366 0 []
+memory empty 1024 0 []
+memory empty 768 0 []
+memory empty 390 0 []
+memory empty 360 0 []
+loading memory [ 'Running the simulation…', 'Preparing your results…' ]
+pending null
+phase memory Ready to play · 2 allocation decisions
+phase memory Playing · 2 allocation decisions
+phase memory Paused · 2 allocation decisions
+phase memory Paused · 2 allocation decisions
+phase memory Playback reset · 2 allocation decisions
+phase memory Playback complete · 2 allocation decisions
+memory run 1920 0 [[0,false]]
+memory run 1440 0 [[0,false]]
+memory run 1366 0 [[0,false]]
+memory run 1024 0 [[0,false]]
+memory run 768 0 [[0,false]]
+memory run 390 0 [[213,true]]
+memory run 360 0 [[243,true]]
+memory compare 1920 0 [[0,false],[0,false]]
+memory compare 1440 0 [[0,false],[0,false]]
+memory compare 1366 0 [[0,false],[0,false]]
+memory compare 1024 0 [[0,false],[0,false]]
+memory compare 768 0 [[0,false],[82,true]]
+memory compare 390 0 [[213,true],[393,true]]
+memory compare 360 0 [[243,true],[423,true]]
+findings [
+  'Playback complete · 2 allocation decisions',
+  'First Fit and Worst Fit match on successful allocations (1), failed allocations (1) and total internal fragmentation (45 memory units).',
+  'Best Fit had the most successful allocations (2), the fewest failed allocations (0) and the lowest total internal fragmentation (15 memory units).'
+]
+paging empty 1920 0 []
+paging empty 1440 0 []
+paging empty 1366 0 []
+paging empty 1024 0 []
+paging empty 768 0 []
+paging empty 390 0 []
+paging empty 360 0 []
+loading paging [ 'Running the simulation…', 'Preparing your results…' ]
+pending null
+phase paging Ready to play · 5 page references
+phase paging Playing · 5 page references
+phase paging Paused · 5 page references
+phase paging Paused · 5 page references
+phase paging Playback reset · 5 page references
+phase paging Playback complete · 5 page references
+paging run 1920 0 [[0,false]]
+paging run 1440 0 [[0,false]]
+paging run 1366 0 [[0,false]]
+paging run 1024 0 [[0,false]]
+paging run 768 0 [[0,false]]
+paging run 390 0 [[208,true]]
+paging run 360 0 [[238,true]]
+paging compare 1920 0 [[0,false],[0,false]]
+paging compare 1440 0 [[0,false],[0,false]]
+paging compare 1366 0 [[0,false],[0,false]]
+paging compare 1024 0 [[0,false],[0,false]]
+paging compare 768 0 [[0,false],[0,false]]
+paging compare 390 0 [[208,true],[268,true]]
+paging compare 360 0 [[238,true],[298,true]]
+findings [
+  'Playback complete · 5 page references',
+  'LRU and Optimal tie for the fewest page faults (3) and the most page hits (2).'
+]
+favicon [
+  undefined,
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view"
+] [
+  [ 68, 57, 139, 255 ],
+  [ 224, 217, 255, 255 ],
+  [ 224, 217, 255, 255 ],
+  [ 68, 57, 139, 255 ]
+]
+fcfs [[[null,0,1],["P1",1,5],["P2",5,7]],[["P1",0],["P2",3]],1.5]
+fcfs [[[null,0,1],["P1",1,5],["P2",5,7]],[["P1",0],["P2",3]],1.5]
+sjf [[[null,0,1],["P1",1,5],["P2",5,7]],[["P1",0],["P2",3]],1.5]
+rr [[[null,0,1],["P1",1,3],["P2",3,5],["P1",5,7]],[["P2",1],["P1",2]],1.5]
+priority [[[null,0,1],["P1",1,5],["P2",5,7]],[["P1",0],["P2",3]],1.5]
+worst_fit [[55,"B1",null],[90,null,"insufficient_partition_capacity"]]
+first_fit [[55,"B1",null],[90,null,"insufficient_partition_capacity"]]
+best_fit [[55,"B2",null],[90,"B1",null]]
+worst_fit [[55,"B1",null],[90,null,"insufficient_partition_capacity"]]
+optimal 3 2 2
+fifo 4 1 1
+lru 3 2 2
+optimal 3 2 2
+key scroll [
+  'table-scroll comparison-table-scroll',
+  40,
+  '2px solid rgb(134, 220, 234)',
+  'sticky'
+]
+timeline start [ 0, 0 ]
+timeline followed [ 0, 686 ]
+timeline reset [ 0, 0 ]
+tick bounds [
+  [ '0', 40.390625, 48.015625 ],
+  [ '100,000,001', 316.59375, 400.390625 ]
+]
+tiny [
+  [ 'CPU utilization\n3E-6%', '0.00000299999997' ],
+  [ 'Throughput\n2E-8\nProcesses / time unit', '1.99999998e-8' ],
+  [ '3E-6%', '0.00000299999997' ],
+  [ '2E-8', '1.99999998e-8' ],
+  [ '3E-6%', '0.00000299999997' ],
+  [ '2E-8', '1.99999998e-8' ],
+  [ '3E-6%', '0.00000299999997' ],
+  [ '2E-8', '1.99999998e-8' ],
+  [ '3E-6%', '0.00000299999997' ],
+  [ '2E-8', '1.99999998e-8' ]
+]
+validation [
+  'references',
+  'reference-hint paging-field-error',
+  'Page reference 2 must be a whole number of 0 or more.'
+]
+error styling [ 'rgb(255, 169, 185)', 'true', '2px solid rgb(134, 220, 234)' ]
+large [
+  '<strong class="metric-value" data-value="9007199254740993" title="9007199254740993">9,007,199,254,740,993</strong>',
+  'Ready to play · 2 allocation decisions'
+]
+scheduling invalid 1920 0 []
+scheduling invalid 1440 0 []
+scheduling invalid 1366 0 []
+scheduling invalid 1024 0 []
+scheduling invalid 768 0 []
+scheduling invalid 390 0 []
+scheduling invalid 360 0 []
+invalid comparison scheduling [
+  'true',
+  'scheduling-field-error',
+  'Burst time in row 1 must be a whole number of 1 or more.'
+]
+memory invalid 1920 0 []
+memory invalid 1440 0 []
+memory invalid 1366 0 []
+memory invalid 1024 0 []
+memory invalid 768 0 []
+memory invalid 390 0 []
+memory invalid 360 0 []
+invalid comparison memory [
+  'true',
+  'memory-field-error',
+  'Block ID in row 2 is already in use. Choose a unique ID.'
+]
+paging invalid 1920 0 []
+paging invalid 1440 0 []
+paging invalid 1366 0 []
+paging invalid 1024 0 []
+paging invalid 768 0 []
+paging invalid 390 0 []
+paging invalid 360 0 []
+invalid comparison paging [
+  'true',
+  'paging-field-error',
+  'Frame count must be a whole number from 1 to 128.'
+]
+reflow 1.25 [ 1152, 720, 1.25, 0 ]
+reflow 2 [ 720, 450, 2, 0 ]
+pinch [ 2, 195 ]
+audit captured
+EPERM during temporary browser profile cleanup (TEST-001)
+capture exit=1
+CPU accepted FCFS, SJF, Round Robin, and Priority. FCFS Gantt matches 0–1, 1–5, 5–7.
+Memory accepted First Fit, Best Fit, and Worst Fit. Both Worst Fit snapshots match the API.
+Paging accepted FIFO, LRU, and Optimal. All five Optimal frame states match the API.
+Playback, one-step and 90-step inputs, retained edits, and validation passed: Page reference 2 must be a whole number of 0 or more.
+All ten browser algorithm runs, four tabs, desktop and 390px layouts, source isolation, and browser console checks passed.
+EPERM during temporary browser profile cleanup (TEST-001)
+dashboard exit=1
+Low scheduling API summaries: {"fcfs":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"sjf":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"rr":{"average_response_time":0.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"priority":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6}}
+Low memory API summaries: {"first_fit":{"allocated_block_count":1,"average_internal_fragmentation":45,"failed_request_count":1,"free_block_count":1,"reserved_partition_utilization":0.625,"successful_request_count":1,"total_allocated_capacity":100,"total_free_capacity":60,"total_internal_fragmentation":45,"total_memory_capacity":160,"total_placed_memory":55,"user_data_utilization":0.34375},"best_fit":{"allocated_block_count":2,"average_internal_fragmentation":7.5,"failed_request_count":0,"free_block_count":0,"reserved_partition_utilization":1,"successful_request_count":2,"total_allocated_capacity":160,"total_free_capacity":0,"total_internal_fragmentation":15,"total_memory_capacity":160,"total_placed_memory":145,"user_data_utilization":0.90625},"worst_fit":{"allocated_block_count":1,"average_internal_fragmentation":45,"failed_request_count":1,"free_block_count":1,"reserved_partition_utilization":0.625,"successful_request_count":1,"total_allocated_capacity":100,"total_free_capacity":60,"total_internal_fragmentation":45,"total_memory_capacity":160,"total_placed_memory":55,"user_data_utilization":0.34375}}
+Low paging API summaries: {"fifo":{"fault_ratio":0.8,"hit_ratio":0.2,"total_faults":4,"total_hits":1,"total_references":5},"lru":{"fault_ratio":0.6,"hit_ratio":0.4,"total_faults":3,"total_hits":2,"total_references":5},"optimal":{"fault_ratio":0.6,"hit_ratio":0.4,"total_faults":3,"total_hits":2,"total_references":5}}
+12 desktop comparison batches and 40 successful C++ API responses covered all four presets and ten algorithms. All three comparisons also rendered at 390px.
+Edits across modules, algorithm switches, navigation, separate reset and restore, and preset changes during playback passed.
+Empty and negative page references produced field errors without contacting the API.
+One real backend HTTP 400 left three successful algorithms visible, identified Round Robin, and omitted its metrics.
+Rapid repeat and edited replacement requests passed. Six late backend responses left the latest charts intact.
+Simulated browser disconnection displayed three request failures and no charts, then recovered via the real server.
+Comparison browser smoke passed with no JavaScript console errors.
+EPERM during temporary browser profile cleanup (TEST-001)
+comparison exit=1

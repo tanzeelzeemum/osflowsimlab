@@ -59,9 +59,10 @@ function integer(value, label, field, minimum, maximum = Number.MAX_SAFE_INTEGER
     const trimmed = value.trim();
     const number = Number(trimmed);
     if (!/^-?\d+$/.test(trimmed) || !Number.isSafeInteger(number) || number < minimum || number > maximum) {
-        const range = maximum === Number.MAX_SAFE_INTEGER ? `at least ${minimum} within the safe integer range` :
-            `from ${minimum} to ${maximum}`;
-        throw new FormError(`${label} must be a whole number ${range}.`, field);
+        const range = maximum < Number.MAX_SAFE_INTEGER || number > maximum
+            ? `from ${minimum} to ${maximum}` : `of ${minimum} or more`;
+        const kind = minimum < 0 ? 'an integer' : 'a whole number';
+        throw new FormError(`${label} must be ${kind} ${range}.`, field);
     }
     return number;
 }
@@ -85,9 +86,9 @@ function readRows(state, name) {
             const id = field.value;
             if (!id.trim()) throw new FormError(`${label} in row ${index + 1} is required.`, field);
             if (new TextEncoder().encode(id).length > 64) {
-                throw new FormError(`${label} in row ${index + 1} exceeds 64 UTF-8 bytes.`, field);
+                throw new FormError(`Shorten the ${label} in row ${index + 1} to 64 UTF-8 bytes or fewer.`, field);
             }
-            if (identifiers.has(id)) throw new FormError(`${label} in row ${index + 1} is already used.`, field);
+            if (identifiers.has(id)) throw new FormError(`${label} in row ${index + 1} is already in use. Choose a unique ID.`, field);
             identifiers.add(id);
             record[key] = id;
         }
@@ -109,7 +110,7 @@ function readWorkload(state) {
     if (!value) throw new FormError('Enter at least one page reference.', field);
     const tokens = value.split(/\s*,\s*|\s+/);
     if (tokens.length > 5000 || tokens.length * frame_count > 250000) {
-        throw new FormError('Use at most 5,000 references and 250,000 displayed frame slots.', field);
+        throw new FormError('Use at most 5,000 page references. The frame count multiplied by the number of references must not exceed 250,000.', field);
     }
     const references = tokens.map((token, index) => integer(token, `Page reference ${index + 1}`, field, 0));
     return { frame_count, references };
@@ -138,7 +139,14 @@ function status(state, type, message) {
 
 function emptyResult(state, message) {
     const content = emptyTemplate.content.cloneNode(true);
-    if (message) content.querySelector('[data-empty-message]').textContent = message;
+    const preview = {
+        scheduling: 'the CPU timeline and process timings',
+        memory: 'partition assignments and unused space',
+        paging: 'frame changes, hits and faults'
+    };
+    if (message) content.querySelector('h3').textContent = 'Simulation details';
+    content.querySelector('[data-empty-message]').textContent = message ||
+        `Select Run simulation to see ${preview[state.kind]}, or choose Compare all to see results side by side.`;
     state.result.replaceChildren(content);
 }
 
@@ -166,7 +174,7 @@ function markEdited(state) {
     if (hadWork) {
         clearOutput(state, 'Inputs changed. Run a new simulation to update the results.');
         badge(state, 'stale', 'Inputs changed');
-        status(state, 'stale', 'Run again to apply these inputs.');
+        status(state, 'stale', 'Select Run simulation to apply these inputs.');
     } else if (state.status.dataset.state === 'error') {
         status(state, '', '');
     }
@@ -203,7 +211,9 @@ function showFieldError(state, field, message, summary) {
     const description = field.getAttribute('aria-describedby');
     field.setAttribute('aria-describedby', description ? `${description} ${note.id}` : note.id);
     field.setAttribute('aria-invalid', 'true');
-    field.after(note);
+    // Keep row errors readable even when a numeric input is only a few digits wide.
+    const anchor = field.closest('.editor-table') || field;
+    anchor.after(note);
     summary.classList.add('sr-only');
     state.fieldError = { field, description, note, summary };
     if (activeSection === state.kind) field.focus();
@@ -218,7 +228,19 @@ function markWorkloadEdited(state) {
     if (recentModule === state.kind) clearRecent();
 }
 
-function updateControls(state, { position, total, running }) {
+function playbackMessage(kind, { position, total, running }, previous) {
+    const unit = { scheduling: 'CPU interval', memory: 'allocation decision', paging: 'page reference' }[kind];
+    let phase = 'Paused';
+    if (position === total) phase = 'Playback complete';
+    else if (running) phase = 'Playing';
+    else if (previous === -1) phase = 'Ready to play';
+    else if (position === 0 && previous > 0) phase = 'Playback reset';
+    return `${phase} · ${total} ${unit}${total === 1 ? '' : 's'}`;
+}
+
+function updateControls(state, progress) {
+    const { position, total, running } = progress;
+    const previous = state.lastPosition;
     state.position.dataset.index = position;
     state.position.dataset.total = total;
     state.position.textContent = total ? `Step ${position} of ${total}` : 'No trace';
@@ -234,7 +256,13 @@ function updateControls(state, { position, total, running }) {
             clearOutput(state, 'Run a new simulation to reload the trace.');
             badge(state, 'error', 'Trace unavailable');
             status(state, 'error', 'The trace could not be displayed. Run the simulation again.');
+            return;
         }
+    }
+    if (state.hasResult && total) {
+        // Announce transitions, not every tick of the playback timer.
+        const message = playbackMessage(state.kind, progress, previous);
+        if (state.status.textContent !== message) status(state, 'success', message);
     }
 }
 
@@ -359,20 +387,20 @@ async function submitSimulation(event, state) {
         state.submit.disabled = true;
         state.submit.textContent = 'Running…';
         state.form.setAttribute('aria-busy', 'true');
-        clearOutput(state, 'Waiting for the simulation service.');
+        clearOutput(state, 'Preparing your results…');
         badge(state, '', 'Processing');
-        status(state, 'pending', 'Sending inputs to the simulation service…');
+        status(state, 'pending', 'Running the simulation…');
 
         const response = await runSimulation(state.kind, input, pending.signal);
         if (state.revision !== revision) return;
         const trace = response?.[state.config.trace];
         if (!Array.isArray(trace) || !response.summary || response.algorithm !== input.algorithm) {
-            throw new ApiError('The backend response did not contain a valid simulation result.');
+            throw new ApiError('The simulator returned an invalid result. Try again.');
         }
         if (!trace.length) {
-            clearOutput(state, 'The backend returned no trace events. Check your inputs and try again.');
+            clearOutput(state, 'There are no steps to replay. Check your inputs and try again.');
             badge(state, '', 'Empty trace');
-            status(state, 'error', 'The result contains no events to replay.');
+            status(state, 'error', 'No simulation steps were returned.');
             return;
         }
 
@@ -380,7 +408,6 @@ async function submitSimulation(event, state) {
         state.hasResult = true;
         state.playback.load(trace.length);
         if (!state.hasResult) return;
-        status(state, 'success', `Loaded ${trace.length} backend ${trace.length === 1 ? 'event' : 'events'}.`);
         badge(state, 'ready', name);
         updateRecent(state, response, name);
     } catch (error) {
@@ -389,7 +416,8 @@ async function submitSimulation(event, state) {
         const field = error instanceof FormError ? error.field : fieldFromApi(state, detail?.field);
         const message = error instanceof ApiError || error instanceof FormError ? error.message :
             'The results could not be displayed. Check the input and run again.';
-        clearOutput(state);
+        clearOutput(state, field ? 'Correct the highlighted input, then select Run simulation.' :
+            'Review the message in the input panel and try again.');
         badge(state, 'error', 'Simulation unavailable');
         status(state, 'error', detail?.field && !['body', 'content_type'].includes(detail.field) ?
             `${detail.field} — ${message}` : message);
@@ -418,7 +446,7 @@ function invalidateComparison(state) {
     comparison.source.textContent = '';
     comparison.inputError.textContent = '';
     if (!comparison.panel.hidden) {
-        comparisonStatus(comparison, 'stale', 'Inputs changed. Select Compare all to refresh the comparison.');
+        comparisonStatus(comparison, 'stale', 'Inputs changed. Select Compare all to update these results.');
     }
 }
 
@@ -481,7 +509,7 @@ async function submitComparison(state) {
         } else if (successes) {
             comparisonStatus(comparison, 'partial', `Incomplete comparison. ${successes} of ${outcomes.length} algorithms returned results.`);
         } else {
-            comparisonStatus(comparison, 'error', 'Comparison unavailable. Every algorithm request failed.');
+            comparisonStatus(comparison, 'error', 'No results to compare. Check the messages below.');
         }
     } catch {
         if (comparison.pending !== pending) return;
@@ -566,10 +594,10 @@ async function checkHealth() {
         const result = await getHealth(pending.signal);
         if (result?.status !== 'ok' || result.application !== 'OSFlow') throw new Error('Invalid health response');
         connection.dataset.connection = 'online';
-        health.textContent = 'Backend online';
+        health.textContent = 'Simulator online';
     } catch {
         connection.dataset.connection = 'offline';
-        health.textContent = 'Backend unavailable';
+        health.textContent = 'Simulator offline';
     } finally {
         healthRequest = null;
         healthButton.disabled = false;

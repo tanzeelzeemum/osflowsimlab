@@ -49,18 +49,18 @@ async function request(path, input, signal) {
             body = parseResponse(text);
         } catch (error) {
             if (error instanceof ApiError) throw error;
-            throw new ApiError(response.ok ? 'The backend returned an unreadable result.' :
-                `The backend returned HTTP ${response.status}.`);
+            throw new ApiError(response.ok ? 'The simulator returned an unreadable result.' :
+                `The simulator returned HTTP ${response.status}.`);
         }
         if (!response.ok) {
             const message = typeof body?.error?.message === 'string' ? body.error.message :
-                `The backend returned HTTP ${response.status}.`;
+                `The simulator returned HTTP ${response.status}.`;
             throw new ApiError(message, Array.isArray(body?.error?.details) ? body.error.details : []);
         }
         return body;
     } catch (error) {
         if (signal?.aborted || error instanceof ApiError) throw error;
-        if (timedOut) throw new ApiError('The backend request timed out. Try again.', [], true);
+        if (timedOut) throw new ApiError('The simulator took too long to respond. Try again.', [], true);
         throw new ApiError('Could not contact the simulation service. Check your connection and try again.', [], true);
     } finally {
         clearTimeout(timeout);

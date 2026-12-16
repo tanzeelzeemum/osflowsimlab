@@ -19,10 +19,26 @@ In another PowerShell window, run `Start-Process 'http://127.0.0.1:8080/'`. Pres
 
 ## Demonstrate the simulator
 
+Select a module card on the overview or focus it with Tab and press Enter.
+Before the first run, the results panel describes what the selected module
+will show. **Compare all** also works without a prior simulation. If a
+row is invalid, focus moves to the field and the message below the table
+identifies the row to correct.
+
 - Open **CPU Scheduling**, keep FCFS and the two example processes, and select **Run simulation**. The timeline shows idle 0–1, P1 1–5, and P2 5–7. The average waiting time is 1.5.
 - Open **Memory Allocation**, keep Worst Fit and its examples, and run the simulation. Step through the two requests. P1 holds B1, P2 fails, B2 stays free, and internal fragmentation is 45.
 - Open **Page Replacement**, keep Optimal, two frames, and `1, 2, 1, 3, 1`. Run the simulation and step through the trace. There are two hits, three faults, and final frames `[1, 3]`.
-- Use **Run**, **Pause**, **Step**, and **Reset** in the results panel. Reset returns to the start of the loaded trace. Edits invalidate that trace. Navigation preserves each module's current inputs and pauses playback when leaving its page.
+- Use **Run simulation** to generate results. In the results panel, **Play** starts or resumes playback, **Pause** stops it temporarily and **Step** advances one interval, allocation or page reference. Reset returns to the start of the loaded trace. Edits invalidate that trace. Navigation preserves each module's current inputs and pauses playback when leaving its page.
+
+The status below the input controls shows **Ready to play**, **Playing**,
+**Paused**, **Playback complete** or **Playback reset**, along with the
+number of CPU intervals, allocation decisions or page references. After
+the last step, use **Reset** and then **Play** to replay the same results.
+CPU throughput shows the number separately from its unit, **Processes / time unit**.
+
+On tablets, the module links appear above the workspace. When a table or
+timeline is wider than its panel, focus the scrollable region and use the
+arrow keys, or swipe horizontally on a touch screen.
 
 The dashboard accepts safe whole-number inputs for browser entry. The API continues to define backend validation and supported integer ranges. Browsers that support the JSON reviver's source context preserve larger integer results from the backend exactly.
 

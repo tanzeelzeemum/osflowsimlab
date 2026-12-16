@@ -1,5 +1,6 @@
 const integers = new Intl.NumberFormat("en-US");
 const decimals = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+const rates = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 5 });
 const percentages = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 4 });
 const scientific = new Intl.NumberFormat("en-US", { notation: "scientific", maximumSignificantDigits: 4 });
 
@@ -10,19 +11,51 @@ function el(tag, className, text) {
     return node;
 }
 
-function numeric(value) {
+export function numeric(value) {
     if (typeof value !== "bigint" && !Number.isFinite(value)) return "—";
     return typeof value === "bigint" || Number.isInteger(value)
-        ? integers.format(value) : decimals.format(value);
+        ? integers.format(value) : decimal(value);
 }
 
-function decimal(value) {
-    return value > 0 && value < 0.00005 ? scientific.format(value) : decimals.format(value);
+function decimal(value, formatter = decimals) {
+    return value > 0 && value < 0.00005 ? scientific.format(value) : formatter.format(value);
 }
 
 function percent(value) {
     if (!Number.isFinite(value)) return "—";
     return value > 0 && value < 0.0000005 ? scientific.format(value * 100) + "%" : percentages.format(value);
+}
+
+// CPU utilization arrives in percent units. Memory and paging ratios are fractions.
+export function displayValue(value, type) {
+    if (type === "ratio") return percent(value);
+    if (type === "percent") return numeric(value) + "%";
+    if (type === "throughput") return decimal(value, rates);
+    return numeric(value);
+}
+
+let hintId = 0;
+
+export function withScrollHint(scroll) {
+    const hint = el("p", "scroll-hint", "Scroll sideways or use the arrow keys.");
+    hint.id = "scroll-hint-" + ++hintId;
+    hint.hidden = true;
+    const indicator = el("span", "", "↔");
+    indicator.setAttribute("aria-hidden", "true");
+    hint.prepend(indicator);
+
+    const observer = new ResizeObserver(() => {
+        const overflow = scroll.scrollWidth > scroll.clientWidth + 1;
+        hint.hidden = !overflow;
+        if (overflow) scroll.setAttribute("aria-describedby", hint.id);
+        else scroll.removeAttribute("aria-describedby");
+    });
+    // Pagination can resize the table or timeline without resizing its viewport.
+    observer.observe(scroll);
+    observer.observe(scroll.firstElementChild);
+    const fragment = document.createDocumentFragment();
+    fragment.append(hint, scroll);
+    return fragment;
 }
 
 function section(container, title) {
@@ -32,16 +65,27 @@ function section(container, title) {
     return node;
 }
 
-function addMetrics(container, source, metrics) {
+const primaryMetrics = new Set([
+    "average_waiting_time", "average_turnaround_time", "average_response_time", "cpu_utilization",
+    "successful_request_count", "failed_request_count", "total_internal_fragmentation",
+    "user_data_utilization", "reserved_partition_utilization",
+    "total_hits", "total_faults", "hit_ratio", "fault_ratio",
+]);
+
+function addMetrics(container, source, metrics, heading) {
+    if (heading) container.append(el("h3", "metric-heading", heading));
     const grid = el("div", "metric-grid viz-metrics");
-    grid.setAttribute("aria-label", "Final simulation metrics");
-    for (const [key, label, format = numeric] of metrics) {
+    grid.setAttribute("aria-label", heading || "Final simulation metrics");
+    for (const [key, label, type] of metrics) {
         const card = el("div", "metric-card");
         card.dataset.metric = key;
-        const value = el("strong", "metric-value", format(source[key]));
+        if (primaryMetrics.has(key)) card.classList.add("metric-primary");
+        const text = displayValue(source[key], type);
+        const value = el("strong", "metric-value", text);
         value.dataset.value = String(source[key]);
         value.title = String(source[key]);
         card.append(el("span", "metric-label", label), value);
+        if (type === "throughput") card.append(el("span", "metric-unit", "Processes / time unit"));
         grid.append(card);
     }
     container.append(grid);
@@ -68,7 +112,7 @@ function addTable(container, name, columns) {
     const body = el("tbody");
     table.append(head, body);
     scroll.append(table);
-    container.append(scroll);
+    container.append(withScrollHint(scroll));
     return body;
 }
 
@@ -159,8 +203,8 @@ function renderScheduling(container, response) {
         ["average_waiting_time", "Average wait"],
         ["average_turnaround_time", "Average turnaround"],
         ["average_response_time", "Average response"],
-        ["cpu_utilization", "CPU utilization", value => decimal(value) + "%"],
-        ["throughput", "Throughput", value => decimal(value) + " / time unit"],
+        ["cpu_utilization", "CPU utilization", "percent"],
+        ["throughput", "Throughput", "throughput"],
         ["cpu_busy_time", "Busy time"],
         ["cpu_idle_time", "Idle time"],
         ["total_elapsed_time", "Elapsed time"],
@@ -181,7 +225,7 @@ function renderScheduling(container, response) {
     scroller.append(panel);
     const detail = el("p", "viz-step-note", "Step through the trace to highlight an interval.");
     detail.dataset.currentInterval = "";
-    chart.append(detail, scroller);
+    chart.append(detail, withScrollHint(scroller));
 
     const hues = new Map();
     for (const event of response.timeline) {
@@ -196,12 +240,15 @@ function renderScheduling(container, response) {
         track.replaceChildren();
         axis.replaceChildren();
         activeSegment = undefined;
-        const minimumWidth = Math.max(360, (end - start) * 48);
-        panel.style.minWidth = minimumWidth + "px";
         const from = BigInt(response.timeline[start].start_time);
         const to = BigInt(response.timeline[end - 1].end_time);
         const range = Number(to - from);
-        const labelSpacing = 40 / minimumWidth;
+        // Reserve space for the right-aligned final tick even for long time values.
+        const tickWidth = numeric(to).length * 8 + 8;
+        const minimumWidth = Math.max(360, (end - start) * 48, 2 * tickWidth);
+        panel.style.minWidth = minimumWidth + "px";
+        const labelSpacing = Math.max(40, tickWidth) / minimumWidth;
+        const endSpacing = Math.max(40, 2 * tickWidth) / minimumWidth;
         let previousLabel = -1;
 
         for (let index = start; index < end; ++index) {
@@ -228,7 +275,7 @@ function renderScheduling(container, response) {
             track.append(event);
 
             const offset = Number(begin - from) / range;
-            const showLabel = offset - previousLabel >= labelSpacing && 1 - offset >= labelSpacing;
+            const showLabel = offset - previousLabel >= labelSpacing && 1 - offset >= endSpacing;
             const tick = el("span", "gantt-tick", showLabel ? numeric(interval.start_time) : "");
             tick.style.left = offset * 100 + "%";
             if (showLabel) previousLabel = offset;
@@ -298,19 +345,23 @@ function failureReason(reason) {
 
 function renderMemory(container, response, input) {
     addMetrics(container, response.summary, [
-        ["total_internal_fragmentation", "Internal fragmentation"],
-        ["average_internal_fragmentation", "Average fragmentation"],
-        ["allocated_block_count", "Occupied partitions"],
-        ["free_block_count", "Free partitions"],
         ["successful_request_count", "Successful requests"],
         ["failed_request_count", "Failed requests"],
-        ["user_data_utilization", "User-data utilization", percent],
-        ["reserved_partition_utilization", "Reserved utilization", percent],
+        ["allocated_block_count", "Occupied partitions"],
+        ["free_block_count", "Free partitions"],
+    ], "Allocation outcomes");
+    addMetrics(container, response.summary, [
+        ["total_internal_fragmentation", "Internal fragmentation"],
+        ["average_internal_fragmentation", "Average fragmentation"],
+        ["user_data_utilization", "User-data utilization", "ratio"],
+        ["reserved_partition_utilization", "Reserved utilization", "ratio"],
+    ], "Memory efficiency");
+    addMetrics(container, response.summary, [
         ["total_memory_capacity", "Total capacity"],
         ["total_allocated_capacity", "Reserved capacity"],
         ["total_free_capacity", "Free capacity"],
         ["total_placed_memory", "Placed memory"],
-    ]);
+    ], "Capacity information");
 
     const visualization = section(container, "Fixed-partition map");
     const detail = el("p", "viz-step-note");
@@ -339,6 +390,7 @@ function renderMemory(container, response, input) {
     });
 
     const trace = section(container, "Allocation trace");
+    trace.classList.add("allocation-trace");
     const updateTrace = stepTable(trace, "Allocation decisions",
         ["Step", "Process", "Request", "Decision", "Partition", "Internal waste", "Failure reason"],
         response.trace, step => [
@@ -402,11 +454,11 @@ function showFrames(cards, frames, affected = null) {
 
 function renderPaging(container, response) {
     addMetrics(container, response.summary, [
-        ["total_references", "References"],
         ["total_hits", "Page hits"],
         ["total_faults", "Page faults"],
-        ["hit_ratio", "Hit ratio", percent],
-        ["fault_ratio", "Fault ratio", percent],
+        ["hit_ratio", "Hit ratio", "ratio"],
+        ["fault_ratio", "Fault ratio", "ratio"],
+        ["total_references", "References"],
     ]);
 
     const visualization = section(container, "Frame history");
@@ -459,7 +511,7 @@ export function renderSimulation(kind, container, response, input) {
     const detail = kind === "scheduling" ? response?.processes
         : (kind === "memory" ? response?.final_blocks : response?.final_frames);
     if (!Array.isArray(events) || events.length === 0 || !response.summary || !Array.isArray(detail)) {
-        container.append(el("p", "viz-step-note", "No trace events returned."));
+        container.append(el("p", "viz-step-note", "No simulation steps to replay."));
         return () => {};
     }
     if (kind === "scheduling") return renderScheduling(container, response);
