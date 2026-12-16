@@ -1,0 +1,1 @@
+{"algorithm":"sjf","processes":[{"pid":"P1","arrival":1,"burst":5,"priority":3},{"pid":"P2","arrival":2,"burst":1,"priority":1},{"pid":"P3","arrival":6,"burst":7,"priority":2},{"pid":"P4","arrival":8,"burst":2,"priority":1}]}

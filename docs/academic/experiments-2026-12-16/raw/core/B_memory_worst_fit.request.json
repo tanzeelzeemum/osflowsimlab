@@ -1,0 +1,1 @@
+{"algorithm":"worst_fit","blocks":[{"id":"B1","size":90},{"id":"B2","size":50},{"id":"B3","size":100},{"id":"B4","size":40}],"requests":[{"pid":"P1","size":45},{"pid":"P2","size":70},{"pid":"P3","size":35},{"pid":"P4","size":55}]}

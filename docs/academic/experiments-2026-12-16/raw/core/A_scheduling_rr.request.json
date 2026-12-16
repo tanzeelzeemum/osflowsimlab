@@ -1,0 +1,1 @@
+{"algorithm":"rr","processes":[{"pid":"P1","arrival":0,"burst":4,"priority":2},{"pid":"P2","arrival":1,"burst":2,"priority":1}],"quantum":2}

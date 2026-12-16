@@ -2,7 +2,7 @@
 
 # OSFlow SimLab — Development Progress
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 Reporting timezone: Asia/Dhaka
 
@@ -10,6 +10,80 @@ Repository:
 https://github.com/tanzeelzeemum/osflowsimlab.git
 
 ## 1. Latest verified checkpoint
+
+### 2026-12-17 — Steps 7B, 7B.5A and 7B.5B · academic publication preparation
+
+Step 7A experiments and Step 7B analysis are complete. The frozen application
+baseline remains `7688112e4a3b2fd0e47d52b3a896c51f8103a2e9` on main.
+The [experimental archive](docs/academic/experiments-2026-12-16/README.md)
+contains 100 files. The [independent analysis](docs/academic/OSFlow_Step7B/README.md)
+contains 27. All 44 prior evidence files remain unchanged, for 171 evidence
+files across the three historical and two academic collections.
+
+- In Step 7B.5A, Codex ran the offline verifier against 40 core and four
+  supplementary observations. All 44 were valid and all 88 raw SHA-256
+  fingerprints matched. Codex compared 139 plotted values and 332 numerical
+  table entries with the experimental data at the relevant precision.
+- The [external review](docs/academic/OSFlow_Step7B/verification.md) reports
+  734 checked CSV cells across 46 rows, including two reused baselines, and
+  44 matching reference responses. Codex confirmed the cell count but did
+  not re-execute the external reference implementation. Step 7A's 540-field
+  check counts corresponding response fields only.
+- The original executable matched the fingerprint in environment.md. This
+  supports file identity without proving a reproducible binary build.
+  Both original ZIPs matched their recorded SHA-256 values. Before editing,
+  all 100 and 27 extracted files respectively matched their ZIP entries.
+- Step 7B.5B removed trailing spaces and tabs on 8,647 lines in 11 publication
+  SVGs. UTF-8 and line endings were preserved. XML parsing and direct
+  comparisons with the originals confirmed unchanged path coordinates,
+  labels, legends, units and plotted data. The 11 PNGs remain byte-identical.
+  The package README now records the distinction between the publication
+  copies and the originals. No new experiments or application edits.
+- The separate backup under Documents uses
+  `OSFlow-Project-Backup/academic-final-2026-12-16/`. It separates original
+  ZIPs and SVG hash records from publication files. Cloud sync is unverified.
+  `docs/academic/experiments-2026-12-16.zip` is intentionally local-only.
+  The proposed inventory is this log and the 127 academic files.
+
+These deterministic presets support workload-specific comparisons. They do
+not measure host performance, context-switch costs, scalability or student
+learning. Quantum tuning changes configuration. Course acceptance of this
+optimization and the proposed CEP mapping remains for the instructor.
+Next, review the staged inventory and authorize any commit and push separately.
+A push to main is expected to trigger automatic Render deployment.
+
+### 2026-12-16 — Step 7A controlled experiments completed locally
+
+Started clean on main at 7688112e4a3b2fd0e47d52b3a896c51f8103a2e9.
+Added [the reproducible experiment archive](docs/academic/experiments-2026-12-16/README.md)
+and updated this log. No application, preset or deployment changes.
+Reviewed the previous acceptance records and three evidence archives.
+Imported the four ordered presets directly from frontend/assets/presets.js.
+Used the existing C++17 Release server on 127.0.0.1:57348. No production calls.
+
+- From the repository root with `$d = 'docs/academic/experiments-2026-12-16'`,
+  ran `node "$d/experiment.mjs" collect $d`. All 40 unique core requests
+  (16 CPU, 12 allocation, 12 paging) and 4 new supplementary requests
+  returned 200. Zero failed cases. Each supplementary table reuses one
+  High core row. Allocation rejections are valid simulation outcomes.
+- The first CSV audit found the separate references array missing from
+  14 paging rows. Added it with `node "$d/experiment.mjs" export $d`
+  from unchanged raw bodies. `node "$d/experiment.mjs" verify $d` passed.
+  All 88 raw hashes and mathematical checks passed. Independent CSV parsing
+  matched all 540 corresponding response fields. No unresolved discrepancies.
+- High RR q=1 versus q=2 reduced average first response from 5 to 2.5
+  but raised mean waiting from 18.6667 to 19 and intervals from 18 to 33.
+  q=9 reduced mean waiting to 15 while mean response rose to 15. No
+  switch cost was modeled. The four tested quanta were 1, 2, 4 and 9.
+- High FIFO faults increased from 9 to 10 with three versus four frames
+  on the identical sequence. This is a workload-specific Belady anomaly.
+- Review copy in `build/step-7a-2026-12-16/review-for-chatgpt/` includes
+  nine SHA-256 matched files and a compact index. Full raw bodies, execution
+  script and run metadata remain in the permanent local archive.
+
+One deterministic observation per input. No physical performance, statistical
+generalization or scalability claims. Next is Step 7B analysis, graphs and
+academic report evidence preparation, pending approval. No commit or push.
 
 ### 2026-12-16 — Step 6E educational release approval and freeze
 

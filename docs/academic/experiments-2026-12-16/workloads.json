@@ -1,0 +1,335 @@
+{
+  "A": {
+    "name": "Low",
+    "scheduling": {
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "burst": 4,
+          "priority": 2
+        },
+        {
+          "pid": "P2",
+          "arrival": 1,
+          "burst": 2,
+          "priority": 1
+        }
+      ],
+      "quantum": 2
+    },
+    "memory": {
+      "blocks": [
+        {
+          "id": "B1",
+          "size": 100
+        },
+        {
+          "id": "B2",
+          "size": 60
+        }
+      ],
+      "requests": [
+        {
+          "pid": "P1",
+          "size": 55
+        },
+        {
+          "pid": "P2",
+          "size": 90
+        }
+      ]
+    },
+    "paging": {
+      "frame_count": 2,
+      "references": [
+        1,
+        2,
+        1,
+        3,
+        1
+      ]
+    }
+  },
+  "B": {
+    "name": "Moderate",
+    "scheduling": {
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "burst": 7,
+          "priority": 2
+        },
+        {
+          "pid": "P2",
+          "arrival": 2,
+          "burst": 4,
+          "priority": 1
+        },
+        {
+          "pid": "P3",
+          "arrival": 4,
+          "burst": 1,
+          "priority": 3
+        }
+      ],
+      "quantum": 2
+    },
+    "memory": {
+      "blocks": [
+        {
+          "id": "B1",
+          "size": 90
+        },
+        {
+          "id": "B2",
+          "size": 50
+        },
+        {
+          "id": "B3",
+          "size": 100
+        },
+        {
+          "id": "B4",
+          "size": 40
+        }
+      ],
+      "requests": [
+        {
+          "pid": "P1",
+          "size": 45
+        },
+        {
+          "pid": "P2",
+          "size": 70
+        },
+        {
+          "pid": "P3",
+          "size": 35
+        },
+        {
+          "pid": "P4",
+          "size": 55
+        }
+      ]
+    },
+    "paging": {
+      "frame_count": 3,
+      "references": [
+        7,
+        0,
+        1,
+        2,
+        0,
+        3,
+        0,
+        4
+      ]
+    }
+  },
+  "C": {
+    "name": "High",
+    "scheduling": {
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "burst": 7,
+          "priority": 3
+        },
+        {
+          "pid": "P2",
+          "arrival": 0,
+          "burst": 4,
+          "priority": 1
+        },
+        {
+          "pid": "P3",
+          "arrival": 0,
+          "burst": 9,
+          "priority": 4
+        },
+        {
+          "pid": "P4",
+          "arrival": 0,
+          "burst": 5,
+          "priority": 2
+        },
+        {
+          "pid": "P5",
+          "arrival": 0,
+          "burst": 2,
+          "priority": 1
+        },
+        {
+          "pid": "P6",
+          "arrival": 0,
+          "burst": 6,
+          "priority": 3
+        }
+      ],
+      "quantum": 2
+    },
+    "memory": {
+      "blocks": [
+        {
+          "id": "B1",
+          "size": 120
+        },
+        {
+          "id": "B2",
+          "size": 80
+        },
+        {
+          "id": "B3",
+          "size": 60
+        },
+        {
+          "id": "B4",
+          "size": 150
+        },
+        {
+          "id": "B5",
+          "size": 100
+        }
+      ],
+      "requests": [
+        {
+          "pid": "P1",
+          "size": 75
+        },
+        {
+          "pid": "P2",
+          "size": 110
+        },
+        {
+          "pid": "P3",
+          "size": 55
+        },
+        {
+          "pid": "P4",
+          "size": 130
+        },
+        {
+          "pid": "P5",
+          "size": 95
+        },
+        {
+          "pid": "P6",
+          "size": 70
+        }
+      ]
+    },
+    "paging": {
+      "frame_count": 3,
+      "references": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "D": {
+    "name": "Mixed",
+    "scheduling": {
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 1,
+          "burst": 5,
+          "priority": 3
+        },
+        {
+          "pid": "P2",
+          "arrival": 2,
+          "burst": 1,
+          "priority": 1
+        },
+        {
+          "pid": "P3",
+          "arrival": 6,
+          "burst": 7,
+          "priority": 2
+        },
+        {
+          "pid": "P4",
+          "arrival": 8,
+          "burst": 2,
+          "priority": 1
+        }
+      ],
+      "quantum": 3
+    },
+    "memory": {
+      "blocks": [
+        {
+          "id": "B1",
+          "size": 100
+        },
+        {
+          "id": "B2",
+          "size": 60
+        },
+        {
+          "id": "B3",
+          "size": 200
+        },
+        {
+          "id": "B4",
+          "size": 75
+        },
+        {
+          "id": "B5",
+          "size": 120
+        }
+      ],
+      "requests": [
+        {
+          "pid": "P1",
+          "size": 65
+        },
+        {
+          "pid": "P2",
+          "size": 50
+        },
+        {
+          "pid": "P3",
+          "size": 115
+        },
+        {
+          "pid": "P4",
+          "size": 190
+        },
+        {
+          "pid": "P5",
+          "size": 70
+        }
+      ]
+    },
+    "paging": {
+      "frame_count": 3,
+      "references": [
+        1,
+        2,
+        1,
+        3,
+        4,
+        2,
+        5,
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}
