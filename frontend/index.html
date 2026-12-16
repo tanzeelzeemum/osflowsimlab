@@ -45,7 +45,7 @@
                 <header class="overview-hero">
                     <div>
                         <h1 id="overview-heading" tabindex="-1">OSFlow SimLab</h1>
-                        <p>Explore operating systems algorithms step by step. Compare their results on the same workload.</p>
+                        <p>Explore operating systems algorithms step by step. All measurements describe simulated resources, not your computer’s actual usage.</p>
                     </div>
                     <dl class="overview-counts">
                         <div><dt>Modules</dt><dd>3</dd></div>
@@ -56,7 +56,18 @@
                 <section class="panel workload-bar" data-workload-panel aria-labelledby="workload-heading">
                     <div class="workload-description">
                         <h2 id="workload-heading">Workload presets</h2>
-                        <p>Sample inputs for all three modules.</p>
+                        <p>Loading or restoring a preset replaces inputs and clears results in all three modules.</p>
+                        <details class="learn" data-help="workload">
+                            <summary>Which workload should I choose?</summary>
+                            <div>
+                                <p><strong>Low</strong> starts small with two processes, two memory requests and five page accesses. Try tracing it by hand.</p>
+                                <p><strong>Moderate</strong> adds staggered arrivals and more choices of partitions and pages.</p>
+                                <p><strong>High</strong> starts six processes together, sends six requests to five partitions and cycles through five pages in three frames.</p>
+                                <p><strong>Mixed</strong> varies arrival gaps, burst lengths, request sizes and page reuse. Look for changes in the rankings.</p>
+                                <p><strong>Custom</strong> means you can edit the starting examples or a preset. Change one input at a time to see its effect.</p>
+                                <p><strong>Restore preset</strong> reloads the selected data, including its Round Robin quantum. Your algorithm choices stay selected.</p>
+                            </div>
+                        </details>
                     </div>
                     <div class="workload-controls">
                         <label class="sr-only" for="workload-preset">Workload preset</label>
@@ -72,19 +83,19 @@
                         <a class="module-card cpu-card" href="#scheduling">
                             <span class="module-icon icon-cpu" aria-hidden="true"></span>
                             <h3>CPU Scheduling</h3>
-                            <p>See when processes run, how long they wait and when the CPU is idle.</p>
+                            <p>Decide which waiting process gets the CPU next and for how long.</p>
                             <ul class="chip-list"><li>FCFS</li><li>SJF</li><li>Round Robin</li><li>Priority</li></ul>
                         </a>
                         <a class="module-card memory-card" href="#memory">
                             <span class="module-icon icon-memory" aria-hidden="true"></span>
                             <h3>Memory Allocation</h3>
-                            <p>Track which requests fit and how much space is unused in each partition.</p>
+                            <p>Place each request in one fixed partition and see how much space goes unused.</p>
                             <ul class="chip-list"><li>First Fit</li><li>Best Fit</li><li>Worst Fit</li></ul>
                         </a>
                         <a class="module-card paging-card" href="#paging">
                             <span class="module-icon icon-paging" aria-hidden="true"></span>
                             <h3>Page Replacement</h3>
-                            <p>Follow page hits, faults and evictions as the frames fill up.</p>
+                            <p>Keep pages in a limited number of slots called frames. See which page leaves when space runs out.</p>
                             <ul class="chip-list"><li>FIFO</li><li>LRU</li><li>Optimal</li></ul>
                         </a>
                     </div>
@@ -94,20 +105,30 @@
                     <section class="panel guide" aria-labelledby="guide-heading">
                         <h2 id="guide-heading">Start a simulation</h2>
                         <ol>
-                            <li>Load a workload preset or edit the examples in a module.</li>
+                            <li>Start with <strong>Low</strong> or edit the examples. Open a module and choose an algorithm.</li>
                             <li>Select <strong>Run simulation</strong> for one algorithm or <strong>Compare all</strong> to see their metrics side by side.</li>
-                            <li>Use <strong>Play</strong> or <strong>Step</strong> to review a simulation.</li>
+                            <li>Use <strong>Play</strong> to replay the run or <strong>Step</strong> to inspect one decision.</li>
                         </ol>
                     </section>
                     <section class="panel recent" aria-labelledby="recent-heading">
                         <h2 id="recent-heading">Latest successful simulation</h2>
                         <div data-recent><p class="muted">Run a simulation to see its summary here.</p></div>
+                        <details class="learn" data-help="glossary">
+                            <summary>Glossary</summary>
+                            <div>
+                                <p>A <strong>process</strong> is a job. A <strong>workload</strong> is the set of inputs. An <strong>algorithm</strong> is a rule for making decisions.</p>
+                                <p>The <strong>ready queue</strong> holds jobs waiting for the CPU. <strong>Non-preemptive</strong> scheduling lets a job finish once started. A <strong>quantum</strong> limits a Round Robin turn.</p>
+                                <p>A <strong>partition</strong> is a fixed block of memory. Unused space inside a reserved block is <strong>internal fragmentation</strong>.</p>
+                                <p>A <strong>page</strong> is a numbered unit of data. A <strong>frame</strong> holds one page. An access is a <strong>hit</strong> if the page is present and a <strong>fault</strong> if absent. Removing a page is an <strong>eviction</strong>.</p>
+                                <p>A <strong>trace</strong> lists events in order. A <strong>metric</strong> measures a result, such as average waiting time.</p>
+                            </div>
+                        </details>
                     </section>
                 </div>
             </section>
 
             <section class="workspace-page simulator" data-section="scheduling" aria-labelledby="scheduling-heading" hidden>
-                <header class="page-heading"><span class="module-icon icon-cpu" aria-hidden="true"></span><div><h1 id="scheduling-heading" tabindex="-1">CPU Scheduling</h1><p>Inspect execution order and per-process timing for the workload you enter.</p></div></header>
+                <header class="page-heading"><span class="module-icon icon-cpu" aria-hidden="true"></span><div><h1 id="scheduling-heading" tabindex="-1">CPU Scheduling</h1><p>One CPU serves processes as they arrive. Compare who runs first and how long each waits.</p></div></header>
                 <div class="workbench">
                     <form class="panel editor" data-form novalidate>
                         <div class="editor-heading"><h2>Process input</h2><p>Times are whole simulation units.</p></div>
@@ -125,7 +146,7 @@
             </section>
 
             <section class="workspace-page simulator" data-section="memory" aria-labelledby="memory-heading" hidden>
-                <header class="page-heading"><span class="module-icon icon-memory" aria-hidden="true"></span><div><h1 id="memory-heading" tabindex="-1">Memory Allocation</h1><p>Follow requests through fixed partitions in their original order.</p></div></header>
+                <header class="page-heading"><span class="module-icon icon-memory" aria-hidden="true"></span><div><h1 id="memory-heading" tabindex="-1">Memory Allocation</h1><p>Requests arrive in row order. Each needs one free partition large enough to hold it.</p></div></header>
                 <div class="workbench">
                     <form class="panel editor" data-form novalidate>
                         <div class="editor-heading"><h2>Allocation input</h2><p>Each successful request reserves a whole partition.</p></div>
@@ -145,7 +166,7 @@
             </section>
 
             <section class="workspace-page simulator" data-section="paging" aria-labelledby="paging-heading" hidden>
-                <header class="page-heading"><span class="module-icon icon-paging" aria-hidden="true"></span><div><h1 id="paging-heading" tabindex="-1">Page Replacement</h1><p>Replay page references and inspect what occupies each frame.</p></div></header>
+                <header class="page-heading"><span class="module-icon icon-paging" aria-hidden="true"></span><div><h1 id="paging-heading" tabindex="-1">Page Replacement</h1><p>Each frame holds one page. An access is a hit if the page is present and a fault if it is missing.</p></div></header>
                 <div class="workbench">
                     <form class="panel editor" data-form novalidate>
                         <div class="editor-heading"><h2>Reference input</h2><p>Set the frame count and enter the pages in access order.</p></div>
@@ -183,6 +204,7 @@
             <div class="comparison-panel-heading">
                 <h2 tabindex="-1">Algorithm comparison</h2>
                 <p data-comparison-source></p>
+                <p class="field-note">Compare identical inputs for a fair test. Algorithms can tie or lead on different metrics. One workload cannot establish a universal winner.</p>
             </div>
             <p class="comparison-status" data-comparison-status role="status"></p>
             <div data-comparison-result></div>

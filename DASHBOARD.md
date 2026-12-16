@@ -2,6 +2,35 @@
 
 **Interactive Operating Systems Simulation Laboratory**
 
+## Learning with OSFlow (Steps 6D.1–6D.3)
+
+Start with **Low** for a short trace. For the FCFS worked example, keep the
+original example arrivals 1 and 2 instead. Low uses 0 and 1. The overview
+includes a glossary. Open **Which workload should I choose?** before
+replacing custom data. The preset applies to all three modules.
+
+- Choose a policy and open **About this algorithm**. The rule, trade-offs
+  and exercise follow the selection. **Input help** lists field meanings,
+  ranges and examples. CPU comparisons include Round Robin and need a quantum.
+- **Understanding these metrics** explains the formulas, trace columns and a
+  fixed worked example. The example stays fixed when you change the inputs.
+- Summary cards describe the entire run, even at Step 0. Open **Why this
+  decision?** and use **Step** to read the explanation at your own pace.
+  **Reset** rewinds this trace. Editing the run removes its decision text.
+  **Playback help** describes all playback controls.
+- Compare the same inputs and choose a metric before interpreting a ranking.
+  For memory, consider both successful placements and internal fragmentation.
+  For paging, a fault only evicts a page if the frames were already full.
+
+Use Tab to focus a disclosure and Enter or Space to toggle it. Long guides
+expand in place. All time and memory measurements are simulated.
+
+The guides live in `frontend/index.html` (overview, presets and comparison),
+`frontend/assets/app.js` (module setup) and `frontend/assets/views.js`
+(guides and trace explanations). The explanation uses the submitted input
+and C++ result. It does not expose a full ready queue or hidden engine state.
+Local review artifacts are under `build/educational-final-6d/`.
+
 The C++ server serves both the dashboard and its API. The browser uses same-origin requests on local HTTP and on Render HTTPS. [API contract](API.md) · [Render deployment guide](docs/deployment/RENDER_DEPLOYMENT.md)
 
 ## Build and open on Windows

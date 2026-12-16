@@ -1,0 +1,20 @@
+Low scheduling API summaries: {"fcfs":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"sjf":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"rr":{"average_response_time":0.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6},"priority":{"average_response_time":1.5,"average_turnaround_time":4.5,"average_waiting_time":1.5,"cpu_busy_time":6,"cpu_idle_time":0,"cpu_utilization":100,"throughput":0.3333333333333333,"total_elapsed_time":6}}
+Low memory API summaries: {"first_fit":{"allocated_block_count":1,"average_internal_fragmentation":45,"failed_request_count":1,"free_block_count":1,"reserved_partition_utilization":0.625,"successful_request_count":1,"total_allocated_capacity":100,"total_free_capacity":60,"total_internal_fragmentation":45,"total_memory_capacity":160,"total_placed_memory":55,"user_data_utilization":0.34375},"best_fit":{"allocated_block_count":2,"average_internal_fragmentation":7.5,"failed_request_count":0,"free_block_count":0,"reserved_partition_utilization":1,"successful_request_count":2,"total_allocated_capacity":160,"total_free_capacity":0,"total_internal_fragmentation":15,"total_memory_capacity":160,"total_placed_memory":145,"user_data_utilization":0.90625},"worst_fit":{"allocated_block_count":1,"average_internal_fragmentation":45,"failed_request_count":1,"free_block_count":1,"reserved_partition_utilization":0.625,"successful_request_count":1,"total_allocated_capacity":100,"total_free_capacity":60,"total_internal_fragmentation":45,"total_memory_capacity":160,"total_placed_memory":55,"user_data_utilization":0.34375}}
+Low paging API summaries: {"fifo":{"fault_ratio":0.8,"hit_ratio":0.2,"total_faults":4,"total_hits":1,"total_references":5},"lru":{"fault_ratio":0.6,"hit_ratio":0.4,"total_faults":3,"total_hits":2,"total_references":5},"optimal":{"fault_ratio":0.6,"hit_ratio":0.4,"total_faults":3,"total_hits":2,"total_references":5}}
+12 desktop comparison batches and 40 successful C++ API responses covered all four presets and ten algorithms. All three comparisons also rendered at 390px.
+Edits across modules, algorithm switches, navigation, separate reset and restore, and preset changes during playback passed.
+Empty and negative page references produced field errors without contacting the API.
+One real backend HTTP 400 left three successful algorithms visible, identified Round Robin, and omitted its metrics.
+Rapid repeat and edited replacement requests passed. Six late backend responses left the latest charts intact.
+Simulated browser disconnection displayed three request failures and no charts, then recovered via the real server.
+Comparison browser smoke passed with no JavaScript console errors.
+Error: EPERM, Permission denied: '[local path omitted]
+    at Object.rmSync (node:fs:1286:18)
+    at runInBrowser ([local path omitted]
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: 1,
+  code: 'EPERM',
+  path: '[local path omitted]
+  syscall: 'rm'
+}
+exit=1

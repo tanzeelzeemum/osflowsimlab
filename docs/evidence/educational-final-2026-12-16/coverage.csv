@@ -1,0 +1,19 @@
+ID,Status,Topic,Source in frontend,Evidence
+EDU-001,Implemented,Ten policy definitions,assets/views.js:509-570,Ten distinct guides
+EDU-002,Implemented,Module concepts,index.html:48-174,Overview and module descriptions
+EDU-003,Implemented,Inputs and bounds,assets/views.js:572-588 and 646-650,Input disclosures and validation
+EDU-004,Implemented,Metrics and trace columns,assets/views.js:590-617,Worked examples and source review
+EDU-005,Implemented,Full run versus current state,assets/views.js:714-end,Step zero and reset
+EDU-006,Implemented,Playback controls,assets/views.js:651-660,Keyboard and step checks
+EDU-007,Implemented,Simulated resources,index.html:48,Overview
+EDU-008,Implemented,Current step reasoning,assets/views.js:663-end,All ten traces
+EDU-009,Implemented,Preset purpose and effects,index.html:59-70,Workload capture and preset tests
+EDU-010,Implemented,Fair comparison,index.html:207,Existing findings retained
+EDU-011,Implemented,Strengths and limitations,assets/views.js:509-570,Policy guide review
+EDU-012,Implemented,Tie order and boundary arrivals,assets/views.js:509-570,CPU and memory ties and Optimal first slot
+EDU-013,Implemented,Worked examples,assets/views.js:590-617,Four academic checks
+EDU-014,Implemented,Convoy and starvation,assets/views.js:509-533,Theory qualified for finite workloads
+EDU-015,Implemented,Quantum exercise,assets/views.js:522-526,Exercise only
+EDU-016,Implemented,Belady exercise,assets/views.js:552-556,High sequence checked without running experiment
+EDU-017,Implemented,Glossary,index.html:116-125,Expanded overview
+EDU-018,Implemented,Trace-derived reasoning,assets/views.js:663-end,Recorded events and page history without queue speculation

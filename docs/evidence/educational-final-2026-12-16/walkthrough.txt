@@ -1,0 +1,96 @@
+overview closed [1440,0,[],14.4,0]
+overview expanded [1440,0,[],14.4,0]
+overview closed [1024,0,[],14.4,0]
+overview expanded [1024,0,[],14.4,0]
+overview closed [768,0,[],14.4,0]
+overview expanded [768,0,[],14.4,0]
+overview closed [390,0,[],14.4,0]
+overview expanded [390,0,[],14.4,0]
+overview closed [360,0,[],14.4,0]
+overview expanded [360,0,[],14.4,0]
+keyboard Enter [ true, 'solid' ]
+keyboard Space [ false, 'solid' ]
+fcfs First-Come, First-Served (FCFS) Why this decision? Step 1 0–1 · No job is ready. The CPU waits for the next arrival. | Why this decision? Step 2 1–5 · FCFS takes the earliest ready arrival. P1 arrived at 1. P1 finishes at 5. | Why this decision? Step 3 5–7 · FCFS takes the earliest ready arrival. P2 arrived at 2. P2 finishes at 7.
+sjf Shortest Job First (non-preemptive SJF) Why this decision? Step 1 0–1 · No job is ready. The CPU waits for the next arrival. | Why this decision? Step 2 1–5 · P1 has the shortest ready burst (4). P1 finishes at 5. | Why this decision? Step 3 5–7 · P2 has the shortest ready burst (2). P2 finishes at 7.
+priority Non-preemptive Priority Scheduling Why this decision? Step 1 0–1 · No job is ready. The CPU waits for the next arrival. | Why this decision? Step 2 1–5 · P1 has the lowest priority number among ready jobs (2). P1 finishes at 5. | Why this decision? Step 3 5–7 · P2 has the lowest priority number among ready jobs (1). P2 finishes at 7.
+rr Round Robin (RR) Why this decision? Step 1 0–1 · No job is ready. The CPU waits for the next arrival. | Why this decision? Step 2 1–3 · P1 takes the next turn with a quantum of 2. The quantum expires. Arrivals through this boundary join before P1 returns to the queue. | Why this decision? Step 3 3–5 · P2 takes the next turn with a quantum of 2. P2 finishes at 5. | Why this decision? Step 4 5–7 · P1 takes the next turn with a quantum of 2. P1 finishes at 7.
+scheduling closed [1440,0,[],14,6]
+scheduling expanded [1440,0,[],14,6]
+scheduling closed [1024,0,[],14,6]
+scheduling expanded [1024,0,[],14,6]
+scheduling closed [768,0,[],14,6]
+scheduling expanded [768,0,[],14,6]
+scheduling closed [390,0,[],14,6]
+scheduling expanded [390,0,[],14,6]
+scheduling closed [360,0,[],14,6]
+scheduling expanded [360,0,[],14,6]
+first_fit First Fit Why this decision? Step 1 P1 needs 55 units. B1 is the first suitable free partition. Reserving its full capacity (100) leaves 45 unused inside it. | Why this decision? Step 2 P2 needs 90 units. No free partition is large enough. No partition changes.
+best_fit Best Fit Why this decision? Step 1 P1 needs 55 units. B2 is the smallest suitable free partition. Reserving its full capacity (60) leaves 5 unused inside it. | Why this decision? Step 2 P2 needs 90 units. B1 is the smallest suitable free partition. Reserving its full capacity (100) leaves 10 unused inside it.
+worst_fit Worst Fit Why this decision? Step 1 P1 needs 55 units. B1 is the largest suitable free partition. Reserving its full capacity (100) leaves 45 unused inside it. | Why this decision? Step 2 P2 needs 90 units. No free partition is large enough. No partition changes.
+memory closed [1440,0,[],14,6]
+memory expanded [1440,0,[],14,6]
+memory closed [1024,0,[],14,6]
+memory expanded [1024,0,[],14,6]
+memory closed [768,0,[],14,6]
+memory expanded [768,0,[],14,6]
+memory closed [390,0,[],14,6]
+memory expanded [390,0,[],14,6]
+memory closed [360,0,[],14,6]
+memory expanded [360,0,[],14,6]
+fifo First-In, First-Out (FIFO) Why this decision? Step 1 Fault · Page 1 was absent. It fills empty slot 0 without an eviction. | Why this decision? Step 2 Fault · Page 2 was absent. It fills empty slot 1 without an eviction. | Why this decision? Step 3 Hit · Page 1 is already present. No frame changes. Its load order stays the same. | Why this decision? Step 4 Fault · Page 3 was absent. It replaces page 1 in slot 0. FIFO removes the earliest loaded page. | Why this decision? Step 5 Fault · Page 1 was absent. It replaces page 2 in slot 1. FIFO removes the earliest loaded page.
+lru Least Recently Used (LRU) Why this decision? Step 1 Fault · Page 1 was absent. It fills empty slot 0 without an eviction. | Why this decision? Step 2 Fault · Page 2 was absent. It fills empty slot 1 without an eviction. | Why this decision? Step 3 Hit · Page 1 is already present. No frame changes. This refreshes its recency. | Why this decision? Step 4 Fault · Page 3 was absent. It replaces page 2 in slot 1. LRU removes the least recently accessed page, last used at step 2. | Why this decision? Step 5 Hit · Page 1 is already present. No frame changes. This refreshes its recency.
+optimal Optimal Page Replacement Why this decision? Step 1 Fault · Page 1 was absent. It fills empty slot 0 without an eviction. | Why this decision? Step 2 Fault · Page 2 was absent. It fills empty slot 1 without an eviction. | Why this decision? Step 3 Hit · Page 1 is already present. No frame changes. | Why this decision? Step 4 Fault · Page 3 was absent. It replaces page 2 in slot 1. Optimal removes a page that never appears again. Equal choices favor the first slot. | Why this decision? Step 5 Hit · Page 1 is already present. No frame changes.
+paging closed [1440,0,[],14,6]
+paging expanded [1440,0,[],14,6]
+paging closed [1024,0,[],14,6]
+paging expanded [1024,0,[],14,6]
+paging closed [768,0,[],14,6]
+paging expanded [768,0,[],14,6]
+paging closed [390,0,[],14,6]
+paging expanded [390,0,[],14,6]
+paging closed [360,0,[],14,6]
+paging expanded [360,0,[],14,6]
+optimal Why this decision?
+
+Step 1
+Fault · Page 1 was absent. It fills empty slot 0 without an eviction.
+first_fit Why this decision?
+
+Step 1
+P1 needs 55 units. B1 is the first suitable free partition. Reserving its full capacity (100) leaves 45 unused inside it.
+best_fit Why this decision?
+
+Step 1
+P1 needs 55 units. B1 is the smallest suitable free partition. Reserving its full capacity (100) leaves 45 unused inside it.
+worst_fit Why this decision?
+
+Step 1
+P1 needs 55 units. B1 is the largest suitable free partition. Reserving its full capacity (100) leaves 45 unused inside it.
+first_fit Why this decision?
+
+Step 1
+P1 needs 55 units. No free partition is large enough. No partition changes.
+fcfs Why this decision?
+
+Step 1
+0–2 · No job is ready. The CPU waits for the next arrival.
+sjf Why this decision?
+
+Step 1
+0–2 · No job is ready. The CPU waits for the next arrival.
+priority Why this decision?
+
+Step 1
+0–2 · No job is ready. The CPU waits for the next arrival.
+rr Why this decision?
+
+Step 1
+0–2 · No job is ready. The CPU waits for the next arrival.
+rr Why this decision?
+
+Step 1
+0–2 · P1 takes the next turn with a quantum of 2. The quantum expires. Arrivals through this boundary join before P1 returns to the queue.
+numbers [ '3E-6%', '9,007,199,254,740,993', '2E-8' ]
+PASS 10 guides and decision traces, 4 acceptance cases, ties, RR boundary, zero successes, formatting, stale help, service failure, keyboard and 40 layouts
+EPERM
+exit=1

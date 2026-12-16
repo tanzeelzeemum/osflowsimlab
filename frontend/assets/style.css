@@ -292,6 +292,37 @@ textarea { resize: vertical; min-height: 5rem; }
     .page-heading { gap: .6rem; }
     .page-heading .module-icon { width: 34px; height: 34px; }
 }
+/* Keep short prompts beside the controls they explain. */
+.learn-row { display: flex; flex-wrap: wrap; gap: 0 1rem; min-width: 0; }
+.learn { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.learn[open] { flex-basis: 100%; }
+.learn summary {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .42rem 0;
+    border-radius: 4px;
+}
+.learn summary:hover { color: var(--text); }
+.learn > div {
+    padding: .8rem 1rem;
+    background: var(--surface-raised);
+    border-radius: 9px;
+    line-height: 1.55;
+    max-width: 72ch;
+}
+.learn > div p, .summary-note { color: var(--muted); font-size: .9375rem; }
+.learn > div p + p { margin-top: .55rem; }
+.learn strong { color: var(--text); }
+.learn-row .learn strong, .result-body .learn strong { display: block; margin-bottom: .1rem; }
+.summary-note { line-height: 1.45; }
+.result-body .learn { margin: .1rem 0 .6rem; }
+.workload-description { min-width: min(100%, 16rem); }
+@media (max-width: 600px) {
+    .learn summary { padding: .62rem 0; }
+    .learn > div { padding: .75rem; }
+}
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

@@ -505,6 +505,212 @@ function renderPaging(container, response) {
     return update;
 }
 
+// Educational copy explains the native policies. It never selects a winner.
+const policies = {
+    fcfs: [
+        "First-Come, First-Served (FCFS)",
+        "Run the earliest arrival to completion. Equal arrivals keep their input order.",
+        "Simple for similar jobs. A long job can delay many short ones, illustrating the waiting pattern behind the convoy effect. I/O is not modeled.",
+        "Give three jobs arrival 0 and bursts 8, 1, 1. Move the long job last and compare waits."
+    ],
+    sjf: [
+        "Shortest Job First (non-preemptive SJF)",
+        "Among ready jobs, run the shortest burst to completion. Break ties by earlier arrival, then row order.",
+        "Can shorten average waits when bursts vary and are known. In a continuous stream of short jobs, long jobs risk starvation (indefinite delay). These finite runs finish.",
+        "Start jobs of lengths 6 and 3 together. Add a one-unit job at time 1. Why must it wait for the running job?"
+    ],
+    rr: [
+        "Round Robin (RR)",
+        "Give the front job up to one quantum. Arrivals join in time order, then row order for ties. Include arrivals at the slice end before returning the unfinished job to the back.",
+        "Regular turns suit interactive jobs. Smaller quanta create more turns while large ones approach FCFS. OSFlow charges no time for switching jobs.",
+        "Keep the workload fixed. Compare response times and interval counts with quanta 1, 2 and 5."
+    ],
+    priority: [
+        "Non-preemptive Priority Scheduling",
+        "Run the ready job with the smallest priority number to completion. Break ties by arrival, then row order.",
+        "Useful for jobs with different urgency. A continuous supply of urgent jobs risks starvation for others. These finite runs finish. Waiting never raises priority (no aging).",
+        "Choose High. Compare the waits for priorities 1 and 4, then give everyone equal priority."
+    ],
+    first_fit: [
+        "First Fit",
+        "Scan free partitions in input order. Reserve the first that can hold the request, even if another fits more closely.",
+        "The search can stop early when many blocks fit. Row order may leave a later large request without space.",
+        "Try requests 55 and 90 with blocks 100 and 60. Reverse the block order and compare successes."
+    ],
+    best_fit: [
+        "Best Fit",
+        "Reserve the smallest free partition large enough. Equal capacities follow input order.",
+        "For varied sizes this minimizes waste on the current placement. It may require checking every partition and cannot guarantee the best whole run.",
+        "With blocks 100 and 60, place 55 then 90. Which block remains available after the first request?"
+    ],
+    worst_fit: [
+        "Worst Fit",
+        "Reserve the largest free partition that fits. Equal capacities follow input order.",
+        "With many small requests this keeps smaller partitions available, but can waste space and block later large requests.",
+        "Compare all with blocks 100 and 60 and requests 55 and 90. Which policy keeps 100 free for 90?"
+    ],
+    fifo: [
+        "First-In, First-Out (FIFO)",
+        "Fill empty slots in order. When full, remove the earliest loaded page. Hits do not change load order.",
+        "Simple when tracking access history is costly. Even a popular page can leave. More frames can sometimes cause more faults (Belady’s anomaly).",
+        "Choose High and FIFO. Record faults with three frames, then change only the frame count to four. What changed?"
+    ],
+    lru: [
+        "Least Recently Used (LRU)",
+        "Fill empty slots in order. When full, remove the page with the oldest last access. Every hit refreshes that time.",
+        "Works well when recent pages are reused soon. Tracking accesses takes bookkeeping and past access cannot predict every future request.",
+        "Use two frames and 1, 2, 1, 3, 1. Compare the fourth step with FIFO. How did the third access matter?"
+    ],
+    optimal: [
+        "Optimal Page Replacement",
+        "Fill empty slots in order. When full, remove the page needed farthest ahead, preferring pages never needed again. Equal choices favor the first slot.",
+        "An offline benchmark for a known sequence. It minimizes faults for that sequence and frame count, but requires future knowledge unavailable in general live use.",
+        "With two frames and 1, 2, 1, 3, 1, look beyond page 3. Which resident page will you need again?"
+    ]
+};
+
+const inputs = {
+    scheduling: [
+        ["Processes", "Enter 1–1,000 jobs. A job is ready when it has arrived and is waiting for the CPU. Use whole simulated time units."],
+        ["Arrival and burst", "Arrival is when a job becomes available (0 or later). Burst is the CPU time needed (at least 1). P1 arriving at 1 with burst 4 could finish at 5."],
+        ["Priority", "Only Priority uses this ranking. Enter an integer from −2,147,483,648 to 2,147,483,647. For example, 1 outranks 2."],
+        ["Quantum", "Enter a positive whole number, such as 2 units per turn. Round Robin and Compare all need it. FCFS, SJF and Priority alone ignore it. Limit Round Robin to 50,000 slices."]
+    ],
+    memory: [
+        ["Partitions", "Enter 1–128 blocks. Block ID names a partition (B1). Capacity is its size, such as 100 memory units."],
+        ["Requests", "Enter 1–512 rows. PID identifies the requesting process (P1). Requested size is how many units it needs, such as 55."],
+        ["Sizes", "Use positive whole numbers in the same unit. Each block holds one request for the entire run. Blocks cannot be combined or split."]
+    ],
+    paging: [
+        ["Frame count", "Choose 1–128 page slots. With two frames, a third distinct page can force a replacement."],
+        ["Page references", "Enter 1–5,000 accesses in order. In 1, 2, 1 the first page is requested twice. Page 0 is valid. Frame count × references must be at most 250,000."]
+    ]
+};
+
+const metrics = {
+    scheduling: [
+        ["Execution timeline", "Each step covers Start to End in time units. Process identifies the running job or Idle. Arrival, burst and priority repeat your inputs. Completion is the end of the job’s last interval."],
+        ["Turnaround", "Completion − arrival. This includes running and waiting."],
+        ["Waiting", "Turnaround − burst. This includes every wait between turns."],
+        ["Response", "First execution start − arrival. This counts only the delay before the first turn. For each average, sum that measurement across jobs and divide by the process count."],
+        ["Time totals", "Busy time adds running intervals. Idle time adds gaps with no ready job. Elapsed time = busy + idle, starting at zero including any initial idle time."],
+        ["CPU utilization", "Busy time / elapsed time × 100. This is the simulated percentage spent running jobs."],
+        ["Throughput", "Completed processes / elapsed time, in processes per time unit."],
+        ["FCFS example", "P1 arrives at 1 with burst 4 and runs 1–5. P2 arrives at 2 with burst 2 and runs 5–7. Turnarounds are 4 and 5 (mean 4.5). Both waits and first response delays are 0 and 3 (mean 1.5). With one idle unit, utilization is 6/7 ≈ 85.71% and throughput is 2/7 ≈ 0.28571."]
+    ],
+    memory: [
+        ["Allocation trace", "Each step shows the process, requested units, decision, assigned partition and internal waste. A failure leaves blocks unchanged. Either all blocks are occupied or every free block is too small."],
+        ["Counts", "Successful requests each occupy one partition. Failed requests get none. Free partitions = total partitions − occupied partitions."],
+        ["Capacity", "Total capacity sums all partitions. Reserved capacity sums occupied partitions. Free capacity = total − reserved. Placed memory sums successful request sizes. All sizes use your memory units."],
+        ["Internal fragmentation", "Reserved capacity − placed memory. This unused space belongs to occupied blocks and cannot serve another request. Average fragmentation = total internal fragmentation / successful requests, or 0 if none succeed."],
+        ["User-data utilization", "Placed memory / total capacity × 100."],
+        ["Reserved utilization", "Reserved capacity / total capacity × 100. A high percentage can include wasted space. Check successful requests and placed memory too."],
+        ["Worst Fit example", "With blocks 100 and 60, request 55 takes 100 and wastes 45. Request 90 fails because only 60 is free. Data uses 55/160 = 34.375% while 100/160 = 62.5% is reserved."]
+    ],
+    paging: [
+        ["Reference trace", "References count accesses, including repeats. Each step shows the requested page. A hit means it is already in a frame. A fault means it must be loaded."],
+        ["Frame changes", "A fault fills an empty slot or evicts a resident page if full. Evicted names the removed page. Updated slot identifies the write, starting at slot 0. A dash means none. Hits leave contents unchanged."],
+        ["Totals", "Cumulative hits and faults count events through that step. Final frames show each slot after the last access."],
+        ["Hit ratio", "Hits / references × 100. Higher means more accesses found their page."],
+        ["Fault ratio", "Faults / references × 100. Lower means fewer loads for the same sequence."],
+        ["Optimal example", "Two frames and 1, 2, 1, 3, 1 give two initial faults, a hit, a fault replacing 2 with 3, then a hit on 1. Final slots hold 1 and 3. Hits are 2/5 (40%) and faults 3/5 (60%)."]
+    ]
+};
+
+function help(topic, title, entries) {
+    const details = el("details", "learn");
+    details.dataset.help = topic;
+    details.append(el("summary", "", title), el("div"));
+    fillHelp(details, entries);
+    return details;
+}
+
+function fillHelp(details, entries) {
+    details.lastElementChild.replaceChildren(...entries.map(([term, text]) => {
+        const p = el("p");
+        p.append(el("strong", "", term), " ", text);
+        return p;
+    }));
+}
+
+export function installLearning(kind, form, output) {
+    const select = form.elements.algorithm;
+    const about = help("algorithm", "About this algorithm", []);
+    function refresh() {
+        const [name, rule, tradeoff, example] = policies[select.value];
+        fillHelp(about, [[name, rule], ["When to use it", tradeoff], ["Try it", example]]);
+    }
+    refresh();
+    select.addEventListener("change", refresh);
+    const fields = [...inputs[kind]];
+    if (kind !== "paging") fields.push(["Identifiers", "PID means process ID. Use unique, nonblank names within each list, up to 64 UTF-8 bytes each."]);
+    fields.push(["Number limits", "Whole numbers cannot exceed 9,007,199,254,740,991. Smaller field limits still apply."]);
+    const editorHelp = el("div", "learn-row");
+    editorHelp.append(about, help("inputs", "Input help", fields));
+    select.closest(".field").after(editorHelp);
+
+    const resultHelp = el("div", "learn-row");
+    resultHelp.append(help("metrics", "Understanding these metrics", metrics[kind]),
+        help("playback", "Playback help", [
+            ["Run simulation", "Calculate the full result. Play starts or resumes the trace. Pause holds the current step."],
+            ["Step", "Stop automatic playback and advance one CPU interval, allocation or page access."],
+            ["Reset", "Rewind the trace without changing inputs. Restore preset replaces all three workloads and clears results."]
+        ]));
+    output.querySelector(".playback").after(resultHelp);
+}
+
+// Only describe the event returned for this run. Never read the live form.
+function explainCPU(event, process, input) {
+    const interval = numeric(event.start_time) + "–" + numeric(event.end_time);
+    if (event.idle) return interval + " · No job is ready. The CPU waits for the next arrival.";
+    const name = event.pid;
+    let rule;
+    switch (input.algorithm) {
+    case "fcfs": rule = "FCFS takes the earliest ready arrival. " + name + " arrived at " + numeric(process.arrival) + "."; break;
+    case "sjf": rule = name + " has the shortest ready burst (" + numeric(process.burst) + ")."; break;
+    case "priority": rule = name + " has the lowest priority number among ready jobs (" + numeric(process.priority) + ")."; break;
+    case "rr":
+        rule = name + " takes the next turn with a quantum of " + numeric(input.quantum) + ".";
+        if (event.end_time !== process.completion_time) {
+            return interval + " · " + rule + " The quantum expires. Arrivals through this boundary join before " + name + " returns to the queue.";
+        }
+        break;
+    }
+    return interval + " · " + rule + " " + name + " finishes at " + numeric(event.end_time) + ".";
+}
+
+function explainMemory(step, algorithm) {
+    const request = step.pid + " needs " + numeric(step.requested_size) + (step.requested_size === 1 ? " unit. " : " units. ");
+    if (!step.success) return request + failureReason(step.failure_reason) + " No partition changes.";
+    const choice = {first_fit: "first", best_fit: "smallest", worst_fit: "largest"}[algorithm];
+    const block = step.assigned_block;
+    return request + block.id + " is the " + choice + " suitable free partition. Reserving its full capacity (" +
+        numeric(block.size) + ") leaves " + numeric(step.internal_fragmentation) + " unused inside it.";
+}
+
+function explainPage(step, input, position) {
+    const page = "Page " + numeric(step.requested_page);
+    if (step.hit) {
+        const effect = input.algorithm === "lru" ? " This refreshes its recency." :
+            input.algorithm === "fifo" ? " Its load order stays the same." : "";
+        return "Hit · " + page + " is already present. No frame changes." + effect;
+    }
+    const slot = "slot " + numeric(step.affected_frame);
+    const victim = step.evicted_page;
+    if (victim === null) return "Fault · " + page + " was absent. It fills empty " + slot + " without an eviction.";
+    let reason = "FIFO removes the earliest loaded page.";
+    if (input.algorithm === "lru") {
+        const last = input.references.lastIndexOf(victim, position - 2);
+        reason = "LRU removes the least recently accessed page, last used at step " + (last + 1) + ".";
+    } else if (input.algorithm === "optimal") {
+        const next = input.references.indexOf(victim, position);
+        reason = next < 0 ? "Optimal removes a page that never appears again. Equal choices favor the first slot." :
+            "Optimal removes the page needed farthest ahead, at step " + (next + 1) + ".";
+    }
+    return "Fault · " + page + " was absent. It replaces page " + numeric(victim) + " in " + slot + ". " + reason;
+}
+
+
 export function renderSimulation(kind, container, response, input) {
     container.replaceChildren();
     const events = kind === "scheduling" ? response?.timeline : response?.trace;
@@ -514,7 +720,27 @@ export function renderSimulation(kind, container, response, input) {
         container.append(el("p", "viz-step-note", "No simulation steps to replay."));
         return () => {};
     }
-    if (kind === "scheduling") return renderScheduling(container, response);
-    if (kind === "memory") return renderMemory(container, response, input);
-    return renderPaging(container, response);
+    const note = el("p", "summary-note", "Metrics show the full run, even at Step 0. Playback shows one step at a time.");
+    const why = help("decision", "Why this decision?", []);
+    container.append(note, why);
+    const render = { scheduling: renderScheduling, memory: renderMemory, paging: renderPaging }[kind];
+    const update = render(container, response, input);
+    const jobs = kind === "scheduling" ? new Map(detail.map(job => [job.pid, job])) : null;
+    let position = 0;
+    function describe() {
+        const event = events[position - 1];
+        let message = "No decision yet. Choose Step to inspect the first event.";
+        if (event) {
+            if (jobs) message = explainCPU(event, jobs.get(event.pid), input);
+            else if (kind === "memory") message = explainMemory(event, input.algorithm);
+            else message = explainPage(event, input, position);
+        }
+        fillHelp(why, [["Step " + position, message]]);
+    }
+    why.addEventListener("toggle", () => { if (why.open) describe(); });
+    return next => {
+        position = next;
+        update(next);
+        if (why.open) describe();
+    };
 }

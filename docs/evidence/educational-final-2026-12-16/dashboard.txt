@@ -1,0 +1,15 @@
+CPU accepted FCFS, SJF, Round Robin, and Priority. FCFS Gantt matches 0–1, 1–5, 5–7.
+Memory accepted First Fit, Best Fit, and Worst Fit. Both Worst Fit snapshots match the API.
+Paging accepted FIFO, LRU, and Optimal. All five Optimal frame states match the API.
+Playback, one-step and 90-step inputs, retained edits, and validation passed: Page reference 2 must be a whole number of 0 or more.
+All ten browser algorithm runs, four tabs, desktop and 390px layouts, source isolation, and browser console checks passed.
+Error: EPERM, Permission denied: '[local path omitted]
+    at Object.rmSync (node:fs:1286:18)
+    at runInBrowser ([local path omitted]
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: 1,
+  code: 'EPERM',
+  path: '[local path omitted]
+  syscall: 'rm'
+}
+exit=1

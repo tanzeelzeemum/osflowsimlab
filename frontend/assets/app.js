@@ -1,6 +1,6 @@
 import { ApiError, getHealth, runSimulation } from './api.js';
 import { createPlayback } from './playback.js';
-import { renderSimulation } from './views.js';
+import { installLearning, renderSimulation } from './views.js';
 import { renderComparison, validateComparisonResponse } from './comparison.js';
 import { workloadPresets } from './presets.js';
 
@@ -559,6 +559,7 @@ function installModule(kind, config) {
     form.addEventListener('submit', (event) => submitSimulation(event, state));
     form.querySelector('[data-action="compare"]').addEventListener('click', () => submitComparison(state));
     installEditors(state);
+    installLearning(kind, form, output);
     clearOutput(state);
     modules.set(kind, state);
 }

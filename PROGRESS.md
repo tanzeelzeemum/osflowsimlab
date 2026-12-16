@@ -11,6 +11,74 @@ https://github.com/tanzeelzeemum/osflowsimlab.git
 
 ## 1. Latest verified checkpoint
 
+### 2026-12-16 — Step 6E educational release approval and freeze
+
+Steps 6D.1–6D.4 are complete. The owner approved the educational release
+and froze application features and visual design. All 18 improvements
+(EDU-001–018) are addressed. No further application edits were made in 6E.
+
+- Existing local verification covered ten algorithm guides and four passing
+  original academic acceptance checks. Across 40 layout states at five
+  widths there was no unintended page-wide overflow. Browser functional
+  assertions completed before exit 1 during deferred TEST-001 cleanup.
+- The expert walkthrough found all ten learning objectives supported.
+  The owner reported an independent ChatGPT review of nine screenshots
+  and a subjective overall rating of 9.4/10. Student learning was not measured.
+- The owner accepted relatively long expanded metric guides, unused horizontal
+  space in expanded workload guidance and focused panel captures in place of
+  some full pages. No further redesign was requested.
+
+Preflight on main matched local HEAD and `git ls-remote origin refs/heads/main`
+at 12951d626ee9d6e69089a577e15301aea0909d17. `git diff --check` passed.
+The six approved files are listed in the 6D entry below. Updated this log
+and added the [educational archive](docs/evidence/educational-final-2026-12-16/README.md)
+with 15 SHA-256 matched originals and an index. The separate local backup
+location under Documents is `OSFlow-Project-Backup/educational-final-2026-12-16/`.
+Cloud sync remains unverified. This entry precedes the authorized push
+and live checks. The next planned stage after release is Step 7A, academic
+experiments and reproducible evidence collection.
+
+### 2026-12-16 — Steps 6D.1–6D.3 educational guidance and local review
+
+Started clean on main at 12951d626ee9d6e69089a577e15301aea0909d17.
+Verified 12 pre-edit SHA-256 copies in `build/educational-final-6d/backup/`.
+Updated DASHBOARD.md, this log and four existing frontend files. No new
+served assets, backend, algorithm, test suite or deployment changes.
+
+- `frontend/index.html:48–126,207` adds simulated-resource scope, workload
+  guidance, revised quick start, glossary and fair comparison guidance.
+  `frontend/assets/style.css:296–323` styles native disclosures.
+- `frontend/assets/app.js:562` installs help. In `frontend/assets/views.js`,
+  lines 509–619 cover all policies, fields, formulas, examples and exercises,
+  620–660 build the guides and 663 onward explain trace events from the
+  submitted run. A visible note distinguishes final metrics from replay.
+- Verified policy rules against src/fcfs.cpp:45, sjf.cpp:58, priority.cpp:58,
+  round_robin.cpp:100–141, first_fit.cpp:10–17, best_fit.cpp:13–16,
+  worst_fit.cpp:15–18, fifo.cpp:15–27, lru.cpp:23–35 and optimal.cpp:43–55.
+  See the local review for formula and trace references.
+- `cmake --build build/recovery-final --parallel 4` copied the frontend.
+  All ten served source/build file pairs matched by SHA-256.
+  `node tests/presets_tests.cjs` passed all four presets (exit 0).
+- With `build/recovery-final/osflow_server.exe --port 57347` on loopback,
+  ran `node tests/dashboard_smoke.cjs http://127.0.0.1:57347` and
+  `node tests/comparison_smoke.cjs http://127.0.0.1:57347` before the last
+  copy and label spacing refinements. Functional assertions completed for ten
+  algorithms, playback, validation, 12 batches, 40 successful API responses,
+  ties, partial errors, late responses and offline recovery.
+- Final `node build/educational-final-6d/walkthrough.cjs http://127.0.0.1:57347`
+  completed ten guides and decision traces, four §17 cases, tie and quantum
+  boundary checks, precision, zero successes, stale help, disconnection,
+  keyboard and 40 layouts across five widths. Both existing browser scripts
+  and this local harness exited 1 after functional success during EPERM
+  profile cleanup (TEST-001 deferred). No cleanup investigation.
+
+Evidence in `build/educational-final-6d/` includes REVIEW.md, coverage.csv,
+technical.md, logs and nine PNGs under review-for-chatgpt/. This is an expert
+walkthrough. Student outcomes, assistive technology and physical devices
+remain unverified. No complete queue reconstruction or Step 7A experiment.
+Local changes await educational review and release approval. No commit,
+push or deployment.
+
 ### 2026-12-16 — Step 6C release preparation and design freeze
 
 The owner approved the final dashboard and closed Steps 6P.1 through 6P.4,
